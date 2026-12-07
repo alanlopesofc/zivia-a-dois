@@ -88,6 +88,11 @@
     .step-title { color: var(--coffee); font-weight: 600; }
     .step-time { flex: 0 0 auto; color: var(--taupe); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; }
     .step-copy { margin: 4px 0 0; color: #5f544a; }
+    .mode-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 26px 0 0; }
+    .mode-card { padding: 17px; border: 1px solid var(--line); background: rgba(241,233,221,.45); }
+    .mode-card h4 { margin: 0 0 8px; font: 500 1.25rem/1.15 var(--serif); }
+    .mode-card .mode-time { margin: 0 0 9px; color: var(--bronze); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
+    .mode-card p { margin: 0; color: #5f544a; font-size: .78rem; line-height: 1.55; }
     .closing { padding: 20px 22px; margin: 26px 0 0; border: 1px solid var(--line); background: rgba(241,233,221,.55); }
     .closing .eyebrow { margin-bottom: 8px; color: var(--bronze); }
     .closing p:last-child { margin-bottom: 0; font: 500 1.25rem/1.35 var(--serif); }
@@ -145,6 +150,7 @@
       .step-list li { grid-template-columns: 29px minmax(0,1fr); gap: 10px; padding: 16px 0; }
       .step-top { display: block; }
       .step-time { display: block; margin-top: 3px; }
+      .mode-list { grid-template-columns: 1fr; }
       .controls .back { margin-left: 0; }
       .footer { flex-direction: column; gap: 5px; }
     }
@@ -198,168 +204,176 @@
   <script>
     const experiences = [
       {
-        title: "Noite dos Segredos",
-        total: "30 a 40 min",
-        why: "A curiosidade abre a noite com leveza. Vocês saem do automático e descobrem algo novo um sobre o outro, sem precisar chegar a assuntos profundos antes de estarem prontos.",
-        intention: "Escutem para conhecer, não para responder. O objetivo é que cada um saia sentindo: ‘aprendi algo novo sobre você’.",
-        prep: "Escolham um lugar confortável e deixem os celulares de lado. Se houver cartões com perguntas, coloquem-nos ao alcance. Combinem que qualquer pergunta pode ser passada, sem explicação.",
-        materials: ["Cartões da experiência, se vierem nesta edição", "Um lugar tranquilo e sem interrupções"],
+        title: "Jogo ZIVIA Conexão à Dois",
+        total: "30 min a 2 h, conforme o modo",
+        why: "A jornada começa com o que a ZIVIA quer criar: um espaço para rir, conversar, se descobrir e voltar a prestar atenção um no outro.",
+        intention: "Joguem como um time. A pontuação serve para dar ritmo à partida; não mede o amor, a intimidade nem o valor de nenhum dos dois.",
+        prep: "Encontrei no Drive uma regra de 54 cartas em cinco categorias, atualizada depois de um documento anterior com 30 cartas e quatro categorias. A preparação e os modos abaixo seguem a versão mais recente encontrada. Antes de começar, confiram se a quantidade e as cores correspondem às cartas da caixa de vocês.",
+        materials: ["Cartas amarelas: Diversão", "Cartas vermelhas: Romance", "Cartas azuis: Conexão", "Cartas verdes: Descoberta", "Cartas roxas: Descoberta Real"],
         steps: [
-          ["Acordem o ritmo", "3 min", "Sentem-se frente a frente. Respirem juntos por alguns instantes e combinem que não há resposta certa nem obrigação de contar algo que não queiram."],
-          ["Comecem pela curiosidade", "5 min", "Leiam uma pergunta leve por vez. Se estiverem usando os cartões, alternem quem escolhe e quem responde."],
-          ["Deem espaço à resposta", "15–20 min", "Cada pessoa responde sem ser interrompida. Quem escuta pode perguntar ‘quer me contar mais?’. Evitem corrigir, aconselhar ou transformar o momento em debate."],
-          ["Troquem de lugar", "5–8 min", "Deixem o outro escolher uma pergunta e tenham a mesma disposição para ouvir."],
-          ["Guardem uma descoberta", "2 min", "Cada um completa: ‘Hoje eu descobri sobre você…’. Agradeçam a confiança e encerrem sem pressa."]
+          ["Façam um acordo para jogar em parceria", "3 min", "Guardem os celulares. Combinem que qualquer carta pode ser passada sem explicação e que uma resposta não será corrigida nem usada como cobrança."],
+          ["Separem e embaralhem as cartas", "5 min", "Organizem as cinco categorias em pilhas: amarelas, vermelhas, azuis, verdes e roxas. Embaralhem cada pilha separadamente."],
+          ["Escolham o modo e distribuam", "5 min", "Vejam as opções abaixo. Escolham pelo tempo e pelo clima que têm hoje; depois, cada um retira as cartas indicadas para aquele modo."],
+          ["Alternem as rodadas", "No ritmo escolhido", "Quem está na vez escolhe uma carta, lê e faz o desafio ou responde à pergunta. O outro escuta e depois troca de vez. Cartas roxas podem substituir ou entrar entre outras cartas, conforme o modo."],
+          ["Marquem pontos sem avaliar um ao outro", "Durante a partida", "A regra encontrada sugere que a pessoa parceira dê de 1 a 3 pontos pela rodada. Usem a pontuação como brincadeira sobre a carta vivida, nunca como nota para a pessoa."],
+          ["Fechem celebrando o que descobriram", "5 min", "Somem os pontos em conjunto, se quiserem acompanhar a meta do modo. Cada um compartilha uma coisa que gostou de ouvir ou viver; o resultado é dos dois."]
         ],
-        close: "O que você ouviu hoje que gostaria de guardar?",
-        sourceNote: "A sequência final descreve a intenção da experiência, mas as perguntas específicas não estavam nas fontes disponíveis."
+        modes: [
+          {name:"Clássico", time:"1h30 a 2h · meta conjunta: 40", detail:"Cada pessoa tira duas cartas de cada cor principal (amarela, vermelha, azul e verde). São 16 cartas no total para a partida. Deixem as roxas separadas; podem trocar uma carta por uma roxa durante o jogo."},
+          {name:"Speed", time:"Cerca de 45 min · meta conjunta: 30", detail:"Cada pessoa tira uma carta de cada cor principal e duas roxas. Façam até três minutos por carta e misturem as roxas livremente."},
+          {name:"Romântico", time:"Sem limite fixo · meta conjunta: 35", detail:"Cada pessoa tira duas cartas vermelhas, duas azuis e quatro roxas. Vivam as cartas sem pressa, com foco em romance, conexão e descoberta."},
+          {name:"Desafio", time:"Cerca de 1h · meta conjunta: 30", detail:"Cada pessoa tira duas cartas amarelas, duas verdes e duas roxas. Priorizem diversão e descobertas leves."},
+          {name:"Descoberta", time:"Cerca de 30 min · meta conjunta: 25", detail:"Cada pessoa tira seis cartas roxas. Respondam com honestidade leve, em um ou dois minutos por carta, e façam na hora qualquer ação simples que a carta propuser."}
+        ],
+        close: "O que você descobriu sobre a pessoa que já conhece tão bem?",
+        sourceNote: "A regra mais recente encontrada no Drive descreve 54 cartas e cinco categorias. Há uma versão anterior com 30 cartas e quatro categorias; confirmem que a regra mais recente corresponde ao baralho desta caixa."
+      },
+      {
+        title: "Playlist da Nossa História",
+        total: "45 a 60 min",
+        why: "As músicas marcam fases da relação e guardam lembranças que às vezes ficam sem palavras. A playlist dá forma à história que vocês vivem juntos.",
+        intention: "Escolham músicas que marcaram a relação e escutem as lembranças um do outro. A mesma canção pode significar coisas diferentes para cada pessoa.",
+        prep: "Cada um escolhe músicas que marcaram fases do relacionamento. Tenham um celular, computador ou aparelho para montar e ouvir a playlist.",
+        materials: ["Celular ou computador para criar a playlist", "Acesso às músicas escolhidas", "Fones ou caixa de som, conforme preferirem"],
+        steps: [
+          ["Escolham as músicas", "10–15 min", "Cada pessoa separa faixas que marcaram fases ou momentos da relação. Não tentem escolher a música perfeita: escolham a que traz uma lembrança verdadeira."],
+          ["Montem a playlist", "5 min", "Juntem as escolhas numa lista. Organizem as músicas na ordem em que a história de vocês faz sentido hoje."],
+          ["Escutem com presença", "20–30 min", "Deixem as músicas tocar sem fazer outra atividade ao mesmo tempo. Quem escolheu a faixa conta a lembrança quando quiser; o outro escuta até o fim."],
+          ["Perguntem o que aquela música guarda", "10 min", "Conversem sobre a fase, o sentimento ou o detalhe que cada um associa à canção. Acolham as diferenças entre as lembranças."],
+          ["Acrescentem a música de agora", "5 min", "Escolham uma faixa que represente a fase atual e deem um nome à playlist para voltarem a ela depois."]
+        ],
+        close: "Que música faz você lembrar de uma versão de vocês que merece ser reencontrada?"
+      },
+      {
+        title: "Noite da Primeira Vez",
+        total: "60 a 90 min, ou o tempo do encontro de vocês",
+        why: "Recriar o primeiro encontro convida vocês a olhar para o começo com os olhos de agora: o que chamou atenção, o que mudou e o que continua vivo.",
+        intention: "Não tentem copiar cada detalhe. Escolham alguns sinais daquele primeiro encontro e deem espaço para conhecer de novo a pessoa que está diante de vocês.",
+        prep: "Lembrem onde foi o primeiro encontro e escolham quais elementos querem recriar: roupas, menu, playlist ou clima. Se algo não puder ser repetido, adaptem para a casa ou para outro lugar possível.",
+        materials: ["Roupas que lembrem o primeiro encontro, se quiserem", "Ingredientes ou menu inspirado naquela ocasião", "Músicas ou playlist associadas ao começo da relação"],
+        steps: [
+          ["Voltem à lembrança do começo", "5 min", "Cada um conta o que mais lembra do primeiro encontro: o lugar, uma fala, uma expectativa ou um detalhe que o outro talvez não tenha percebido."],
+          ["Escolham o que vão recriar", "10 min", "Decidam juntos quais elementos querem trazer para hoje. Um detalhe significativo vale mais do que tentar refazer tudo com perfeição."],
+          ["Preparem o encontro", "20–30 min", "Escolham as roupas, o menu e a playlist. Dividam os preparativos e deixem espaço para que cada um acrescente um detalhe próprio."],
+          ["Encontrem-se de novo", "20–30 min", "Comecem como se estivessem chegando para aquele primeiro encontro. Guardem os celulares, olhem um para o outro e conversem sem correr para a próxima tarefa."],
+          ["Olhem para a história de vocês", "10 min", "Contem o que sentiram naquela época e o que sentem agora. Nomeiem algo que admiram na relação de hoje."]
+        ],
+        close: "O que você gostaria que aquela versão de vocês soubesse sobre o que construíram até aqui?"
       },
       {
         title: "Caça ao Tesouro de Memórias",
         total: "35 a 45 min",
         why: "Voltar à história que vocês construíram cria um terreno emocional seguro. As lembranças ajudam a reconhecer o ‘nós’ que ainda está aqui.",
         intention: "Não procurem a lembrança mais impressionante. Procurem o que ela significa para cada um e escutem as duas versões da história.",
-        prep: "Escolham de três a cinco objetos, fotos ou bilhetes que representem momentos de vocês. Usem o bloco de notas que veio na caixa para escrever pistas. Espalhem as pistas e escondam cada lembrança em um lugar fácil de encontrar.",
-        materials: ["Bloco de notas da caixa para escrever as pistas", "Fotos, objetos ou bilhetes que lembrem a história de vocês", "Caneta da caixa, se quiserem escrever as pistas à mão"],
+        prep: "Escolham alguns objetos que remetam a momentos importantes. Usem o bloco de notas que veio na caixa para escrever dicas e espalhem-nas pela casa, levando às lembranças escolhidas.",
+        materials: ["Bloco de notas da caixa para escrever as dicas", "Objetos que lembrem momentos importantes", "Caneta, se quiserem escrever as pistas à mão"],
         steps: [
-          ["Escolham as lembranças", "5 min", "Cada um separa algumas coisas que tragam uma memória compartilhada. Não precisam ser objetos especiais: um bilhete, uma foto ou algo cotidiano também pode abrir uma história."],
-          ["Escrevam as pistas", "8–10 min", "No bloco de notas da caixa, escrevam uma dica para cada lembrança. A pista deve convidar à descoberta, sem entregar a resposta de imediato."],
-          ["Preparem o caminho", "5 min", "Escondam as lembranças em lugares seguros e acessíveis. Uma pista pode levar à próxima; evitem locais que exijam subir, mover peso ou mexer em objetos frágeis."],
-          ["Procurem juntos", "10–15 min", "Leiam uma pista por vez e ajudem um ao outro a encontrar a lembrança. Sem cronômetro e sem competição: a descoberta é dos dois."],
-          ["Contem a história", "10 min", "A cada objeto encontrado, quem o escolheu conta o que lembra. Depois, o outro compartilha sua própria lembrança do mesmo momento."],
-          ["Escolham o que guardar", "2 min", "Cada um diz qual lembrança gostaria de reviver — ou criar de novo — e por quê."]
+          ["Escolham as memórias", "5 min", "Cada um separa objetos que tragam momentos importantes. Podem ser simples: uma lembrança não precisa ser valiosa para ter significado."],
+          ["Escrevam as dicas", "8–10 min", "No bloco de notas da caixa, escrevam pistas que levem aos objetos. Criem dicas possíveis de decifrar juntos, sem transformar a busca numa prova."],
+          ["Espalhem as pistas", "5 min", "Deixem as pistas e os objetos em locais seguros e fáceis de alcançar. Confiram o percurso antes de começar."],
+          ["Procurem juntos", "10–15 min", "Leiam uma dica por vez, conversem sobre o que ela lembra e encontrem o objeto. Sem cronômetro: deixem a curiosidade guiar a busca."],
+          ["Contem a história do objeto", "10 min", "Quem escolheu conta por que aquele momento ficou na memória. Depois, o outro conta o que lembra ou sentiu naquela ocasião."],
+          ["Escolham o que levar adiante", "2 min", "Cada um diz uma memória que gostaria de reviver ou um gesto que gostaria de repetir."]
         ],
-        close: "Qual dessas lembranças faz você sentir que existe um ‘nós’ para reencontrar?"
+        close: "Qual dessas lembranças fez vocês se reconhecerem como casal outra vez?"
       },
       {
         title: "Desafio dos Sentidos",
         total: "25 a 35 min",
-        why: "Depois das palavras, a jornada convida vocês a perceber. Desacelerar e notar sabores, texturas e aromas troca a performance pela presença.",
-        intention: "O desafio não é adivinhar certo. É reparar no que cada um sente, descrever com calma e acolher percepções diferentes.",
-        prep: "Escolham de três a cinco alimentos ou objetos com aromas e texturas diferentes. Perguntem antes sobre alergias e preferências. A venda da caixa fica reservada para a experiência de massagem; aqui, quem preferir pode fechar os olhos ou apenas não ver os itens.",
-        materials: ["Pequenos alimentos ou objetos escolhidos por vocês", "Um pano para cobrir os itens, se for útil; não é necessário usar a venda"],
+        why: "A experiência desacelera a conversa e chama a atenção para sabores, texturas e aromas. A presença começa quando vocês param para perceber.",
+        intention: "Não é uma competição de adivinhação. Descrevam o que percebem, respeitem os limites e descubram como cada um sente o mesmo estímulo.",
+        prep: "Separem sabores, texturas e aromas escolhidos por vocês. Perguntem antes sobre alergias e preferências. Combinem o uso da venda da caixa: quem não quiser usá-la pode fechar os olhos ou não participar daquela rodada.",
+        materials: ["Venda da caixa, se ambos concordarem em usá-la", "Pequenas porções de alimentos escolhidos por vocês", "Itens com aromas e texturas diferentes, seguros para ambos"],
         steps: [
-          ["Combinem o que é confortável", "3 min", "Perguntem o que cada um aceita provar, cheirar ou tocar. Qualquer item pode ser recusado sem justificativa."],
-          ["Preparem a seleção", "5 min", "Uma pessoa separa os itens sem mostrar ao parceiro. Prefiram pequenas porções e coisas que vocês já saibam ser seguras para ambos."],
-          ["Percebam antes de adivinhar", "8–10 min", "Ofereçam um item por vez. Quem experimenta pode descrever aroma, textura, temperatura ou sabor antes de tentar identificar."],
-          ["Troquem de papel", "8–10 min", "Invertam os papéis e repitam. Deixem a outra pessoa escolher a velocidade e dizer quando quer seguir."],
-          ["Compartilhem o que sentiram", "3 min", "Contem qual sensação surpreendeu, agradou ou trouxe uma lembrança. Não existe resposta certa."]
+          ["Combinem os limites", "3 min", "Perguntem o que cada um aceita provar, cheirar ou tocar. Verifiquem alergias e deixem claro que qualquer item pode ser recusado."],
+          ["Preparem as escolhas", "5 min", "Uma pessoa separa alguns itens sem mostrar ao parceiro. Usem somente coisas conhecidas e seguras para os dois."],
+          ["Percebam sem olhar", "8–10 min", "Se estiver confortável, a pessoa fecha os olhos ou usa a venda. Ofereçam um item por vez e convidem-na a descrever aroma, textura ou sabor antes de adivinhar."],
+          ["Troquem de lugar", "8–10 min", "Invertam os papéis e façam a outra pessoa escolher os itens. Deixem que cada um diga quando quer continuar ou encerrar."],
+          ["Compartilhem o que sentiram", "3 min", "Contem qual sensação surpreendeu, trouxe uma lembrança ou fez vocês prestarem atenção de outro jeito."]
         ],
-        close: "Qual sensação você percebeu com mais atenção hoje?"
+        close: "O que você percebeu quando teve tempo de sentir antes de tentar acertar?"
       },
       {
         title: "Maratona de Filmes Temáticos",
-        total: "2 a 3 horas",
-        why: "Um filme cria uma atmosfera compartilhada com pouca pressão. Vocês podem simplesmente habitar o mesmo momento, inclusive em silêncio.",
-        intention: "Assistam também ao filme escolhido pelo outro. A proposta é se aproximar do universo de quem vocês amam, sem precisar gostar das mesmas coisas.",
-        prep: "Escolham um tema e reservem uma noite confortável. Os sacos de pipoca que vieram na caixa fazem parte do ritual. Separem também os filmes que cada um quer apresentar.",
-        materials: ["Sacos de pipoca da caixa", "Milho e ingredientes de preparo, conforme as instruções dos sacos", "Filme escolhido por cada pessoa", "Acesso aos filmes e uma tela"],
+        total: "Até 3 horas, conforme os filmes escolhidos",
+        why: "Cada pessoa escolhe um filme dentro de um tema comum. Assistir à escolha do outro é um convite à empatia: conhecer seus gostos e o que o toca.",
+        intention: "Assistam ao filme escolhido pelo outro com curiosidade. Não precisam gostar das mesmas coisas; precisam dar espaço para que o outro conte por que aquilo importa.",
+        prep: "Escolham um tema específico e separem um filme para cada pessoa. Reservem um tempo total de até três horas e deixem à mão os sacos de pipoca de papel que vieram na caixa.",
+        materials: ["Sacos de pipoca de papel da caixa", "Milho e ingredientes de preparo que vocês escolherem", "Um filme escolhido por cada pessoa dentro do tema", "Acesso aos filmes e uma tela"],
         steps: [
-          ["Escolham o tema", "10 min", "Pode ser uma década, um gênero ou um assunto que interesse a vocês. Façam uma escolha que permita que os dois indiquem um filme."],
-          ["Cada um apresenta seu filme", "5 min", "Digam por que escolheram aquele título e o que gostam nele. Ouçam a escolha do outro sem tentar convencê-lo a trocar."],
-          ["Preparem a pipoca", "10 min", "Usem os sacos de pipoca da caixa e sigam as instruções de preparo. Enquanto esperam, deixem o espaço confortável e ponham os celulares no silencioso."],
-          ["Assistam com atenção", "90–120 min", "Comecem pelo filme de uma pessoa e, se o tempo e a disposição permitirem, assistam também ao do outro. Sem obrigação de comentar ou ficar acordados além do confortável."],
-          ["Conversem sobre o que ficou", "10–15 min", "Cada um conta uma cena, personagem ou sensação que levou do filme do parceiro. O foco é entender o gosto do outro, não avaliar o filme."]
+          ["Escolham um tema", "10 min", "Decidam um tema específico que permita duas escolhas: uma para cada pessoa. Pode ser um gênero, uma época ou um assunto de que ambos queiram se aproximar."],
+          ["Apresentem os filmes", "5 min", "Cada um conta por que escolheu aquele filme e o que gostaria que o outro percebesse nele."],
+          ["Preparem a pipoca", "10 min", "Usem os sacos de pipoca da caixa e preparem a pipoca conforme o modo indicado. Enquanto isso, deixem o ambiente confortável e guardem os celulares."],
+          ["Assistam às duas escolhas", "Até 2h30", "Comecem por um filme e depois assistam ao outro, mantendo o tempo total do encontro em até três horas. Fiquem presentes, sem obrigação de comentar durante a sessão."],
+          ["Conversem com curiosidade", "10 min", "Cada pessoa conta uma cena, personagem ou sentimento que ficou. Perguntem ao outro o que o filme escolhido diz sobre seus gostos."]
         ],
-        close: "O que você entendeu melhor sobre o outro pelo filme que ele escolheu?"
-      },
-      {
-        title: "Carta para o Futuro",
-        total: "35 a 45 min",
-        why: "Com o encontro já reaberto, vocês podem transformar o momento em intenção: o que desejam proteger, construir e viver daqui em diante.",
-        intention: "Escrevam para lembrar o que importa agora e para deixar uma mensagem cuidadosa ao casal que vocês serão no futuro.",
-        prep: "A caixa traz duas folhas de papel ofício, canetas e envelopes. Separem uma folha e um envelope para cada pessoa. Combinem uma data para abrir as cartas; o roteiro anterior sugere daqui a um ano.",
-        materials: ["As duas folhas de papel ofício da caixa: uma para cada pessoa", "As canetas da caixa", "Os envelopes da caixa: um para cada carta"],
-        steps: [
-          ["Cheguem à intenção", "3 min", "Sentem-se juntos e conversem brevemente sobre o que gostariam de levar desta fase da relação para o futuro."],
-          ["Escrevam a carta", "15–20 min", "Cada um escreve para o outro ou para o casal de daqui a um ano. Falem do que agradecem, do que desejam proteger e de algo que ainda querem viver juntos."],
-          ["Leiam o que quiserem", "8–10 min", "Troquem as cartas ou leiam trechos em voz alta. Cada um pode guardar partes só para si; a partilha deve ser escolhida, não cobrada."],
-          ["Fechem os envelopes", "3 min", "Dobrem e coloquem cada carta no seu envelope. Escrevam por fora a data combinada para abrir."],
-          ["Guardem para o futuro", "2 min", "Escolham juntos um lugar seguro para deixar os envelopes. Se quiserem, marquem a data no calendário."]
-        ],
-        close: "O que vocês querem que o casal do futuro ainda se lembre de hoje?"
-      },
-      {
-        title: "Playlist da Nossa História",
-        total: "45 a 60 min",
-        why: "As músicas organizam lembranças, fases e sentimentos. Ao contar por que cada faixa importa, vocês aprofundam a história que fazem juntos.",
-        intention: "Ouçam as escolhas com curiosidade. Uma música pode guardar uma lembrança diferente para cada pessoa — e as duas versões cabem na mesma história.",
-        prep: "Cada um escolhe músicas que marcaram fases ou momentos da relação. Tenham um celular, computador ou aparelho para montar e ouvir a playlist.",
-        materials: ["Celular ou computador para criar a playlist", "Acesso às músicas que escolherem", "Fones ou caixa de som, conforme preferirem"],
-        steps: [
-          ["Escolham as músicas", "10–15 min", "Cada pessoa separa algumas faixas que lembrem o começo, uma virada ou uma memória da história de vocês."],
-          ["Montem a trilha", "5 min", "Juntem as escolhas em uma playlist. Alternem as músicas ou organizem a ordem como se fosse a trilha de um filme sobre vocês."],
-          ["Ouçam juntos", "20–30 min", "Deixem as músicas tocarem sem fazer outra atividade ao mesmo tempo. Quem escolheu uma faixa pode contar a lembrança quando ela terminar."],
-          ["Acrescentem uma música de agora", "5 min", "Escolham juntos uma música que represente esta fase da relação, mesmo que ela ainda esteja começando a ganhar significado."],
-          ["Deem um nome à playlist", "2 min", "Escolham um título que só faça sentido para vocês e salvem a lista para ouvir novamente."]
-        ],
-        close: "Qual música conta um capítulo de vocês que o outro talvez não conhecesse por inteiro?"
-      },
-      {
-        title: "24 Horas Sem Tela",
-        total: "24 horas",
-        why: "A presença sai do ritual e entra na vida real. Ao retirar o ruído digital por um período combinado, vocês percebem o que muda quando o automático é interrompido.",
-        intention: "Não transformem o dia em prova. O objetivo é notar como é dividir tempo e atenção quando as telas deixam de ocupar o espaço de vocês.",
-        prep: "Escolham com antecedência um período de 24 horas que funcione para os dois. Organizem o que for necessário para trabalho, família e emergências. Se 24 horas não forem possíveis, combinem outra data em que possam cumprir a proposta inteira.",
-        materials: ["Um período de 24 horas combinado pelos dois", "Um plano simples para refeições, compromissos e contato de emergência", "Uma lista de atividades offline que os dois gostariam de fazer"],
-        steps: [
-          ["Escolham a data", "Antes", "Marquem início e fim — por exemplo, de sábado às 10h a domingo às 10h. Confirmem que nenhum compromisso importante depende do celular nesse período."],
-          ["Combinem as exceções necessárias", "Antes", "Definam como cuidar de emergências e contatos importantes. A proposta não deve colocar ninguém em risco nem atrapalhar responsabilidades essenciais."],
-          ["Preparem alternativas", "10 min", "Separem livros, jogos, uma receita, música offline ou um passeio. Não precisam preencher cada minuto: deixem espaço para escolher juntos na hora."],
-          ["Vivam as 24 horas", "24 h", "Guardem as telas e estejam atentos ao impulso de buscá-las. Se uma dificuldade surgir, conversem sem culpa e decidam juntos como seguir."],
-          ["Conversem ao final", "10–15 min", "Contem o que foi mais fácil, o que fez falta e que momento gostariam de repetir. Sem cobrar que a experiência tenha sido perfeita."]
-        ],
-        close: "Em que momento vocês sentiram que a atenção voltou para o que estava acontecendo entre vocês?"
-      },
-      {
-        title: "Jogo ZIVIA Conexão Total",
-        total: "45 a 60 min",
-        why: "Atenção, memória, expressão, sentidos e escolha se encontram em uma experiência guiada. A intimidade é uma possibilidade, nunca uma obrigação.",
-        intention: "Entrem no jogo para se conhecerem melhor, não para vencer ou responder da maneira esperada.",
-        prep: "Separem as cartas do jogo que vieram na caixa e escolham um lugar tranquilo. Leiam as instruções impressas antes de começar; elas orientam a ordem e as regras da edição.",
-        materials: ["Cartas do Jogo ZIVIA Conexão Total", "Instruções impressas que acompanham o jogo", "Um espaço sem interrupções"],
-        steps: [
-          ["Leiam as regras", "5 min", "Leiam juntos as instruções da caixa e organizem as cartas conforme indicado. Combinem que qualquer proposta pode ser passada se alguém não se sentir confortável."],
-          ["Comecem uma rodada", "5 min", "Sigam a ordem definida nas instruções. Leiam uma carta por vez e alternem quem começa."],
-          ["Dediquem atenção à resposta", "30–40 min", "Deem espaço para a pessoa terminar. Quem escuta pode perguntar se ela gostaria de contar mais, sem corrigir ou apressar."],
-          ["Façam uma pausa se precisarem", "Quando fizer sentido", "Se uma carta abrir uma conversa importante, parem o jogo e fiquem nela. Não precisam terminar todas as cartas em uma sessão."],
-          ["Fechem a experiência", "5 min", "Cada um compartilha o momento de que mais gostou e agradece algo que ouviu do outro."]
-        ],
-        close: "Que resposta do outro você gostaria de continuar conhecendo?",
-        sourceNote: "A condução detalhada depende das regras impressas da edição; elas têm prioridade sobre este guia."
+        close: "O que você entendeu do universo do outro ao assistir ao filme que ele escolheu?"
       },
       {
         title: "Lista dos 10 Sonhos a Dois",
         total: "25 a 30 min",
-        why: "Depois de se reencontrar no presente, vocês abrem o horizonte. Sonhos em comum transformam o momento em possibilidade e devolvem agência ao futuro.",
-        intention: "Não usem a lista para cobrar promessas. Imaginem o que gostariam de viver juntos e escolham apenas um primeiro passo possível.",
-        prep: "Separem papel e caneta. Reservem dez minutos para a lista e deixem claro que sonhos podem ser simples, distantes, grandes ou cotidianos.",
+        why: "Depois de se encontrarem no presente, vocês abrem um horizonte comum. Nomear sonhos transforma desejo em possibilidade compartilhada.",
+        intention: "Escrevam dez sonhos em dez minutos. Escolham um para começar hoje com um passo pequeno, possível e escolhido pelos dois.",
+        prep: "Separem papel e caneta. Reservem dez minutos sem interrupções para a lista. Sonhos podem ser grandes, cotidianos, simples ou ainda sem plano definido.",
         materials: ["Papel", "Caneta", "10 minutos sem interrupções"],
         steps: [
-          ["Imaginem sem filtrar", "2 min", "Pensem em experiências, lugares, aprendizados ou rituais que gostariam de viver juntos. Não avaliem ainda custo ou dificuldade."],
-          ["Escrevam dez sonhos", "10 min", "Anotem juntos dez possibilidades. Cada pessoa pode sugerir e o outro pode perguntar por que aquilo importa."],
-          ["Leiam a lista", "5 min", "Conversem sobre o que surpreendeu, o que apareceu nas duas vozes e o que gostariam de entender melhor."],
-          ["Escolham um começo", "5 min", "Selecionem um sonho e definam uma ação pequena que caiba na vida real — pesquisar uma data, guardar uma ideia ou reservar um tempo para planejar."],
-          ["Guardem a lista", "2 min", "Deixem-na em um lugar onde possam voltar a ela e acrescentar novos sonhos quando eles surgirem."]
+          ["Imaginem o que gostariam de viver", "2 min", "Pensem em experiências, lugares, aprendizados ou rituais que fariam sentido para vocês. Por enquanto, não avaliem custo ou dificuldade."],
+          ["Escrevam dez sonhos", "10 min", "Anotem juntos dez coisas que querem viver. Alternem as ideias e deem espaço para que cada um conte por que aquele sonho importa."],
+          ["Leiam a lista em voz alta", "5 min", "Reparem no que surpreendeu, no que apareceu nas duas vozes e no que gostariam de perguntar com mais calma."],
+          ["Escolham um para começar hoje", "5 min", "Definam uma ação pequena que possam fazer ainda hoje para aproximar um sonho — pesquisar algo, enviar uma mensagem ou reservar uma data."],
+          ["Guardem a lista", "2 min", "Deixem o papel em um lugar onde possam voltar a ele e marcar os passos que forem dando juntos."]
         ],
-        close: "Qual pequeno passo faria um dos sonhos começar a sair do papel?"
+        close: "Qual sonho vocês podem começar a aproximar ainda hoje?"
+      },
+      {
+        title: "Carta para o Futuro",
+        total: "35 a 45 min",
+        why: "Esta experiência transforma o encontro em intenção. Vocês registram sonhos, medos e promessas para o casal que serão daqui a um ano.",
+        intention: "Escrevam juntos para o futuro com verdade e cuidado. A carta não precisa prometer que tudo será perfeito; ela pode lembrar o que vocês querem proteger e viver.",
+        prep: "A caixa tem duas folhas de papel ofício, canetas e envelopes. Separem esses materiais, escolham um lugar tranquilo e combinem a data em que vão abrir a carta, daqui a um ano.",
+        materials: ["As duas folhas de papel ofício da caixa", "As canetas da caixa", "Um envelope da caixa para guardar a carta"],
+        steps: [
+          ["Cheguem juntos à conversa", "5 min", "Sentem-se lado a lado ou frente a frente. Cada um compartilha o que gostaria que o casal do futuro lembrasse desta fase."],
+          ["Escrevam uma carta em conjunto", "20–25 min", "Usem as duas folhas para contar sonhos, medos e promessas que queiram fazer um ao outro. Alternem a escrita ou escrevam ao mesmo tempo; leiam cada trecho com atenção."],
+          ["Releiam e acrescentem", "5 min", "Leiam a carta juntos. Acrescentem o que faltar e deixem de fora qualquer promessa que pareça uma obrigação ou cobrança."],
+          ["Guardem no envelope", "3 min", "Dobrem as folhas e coloquem a carta no envelope da caixa. Escrevam do lado de fora a data para abrir, daqui a um ano."],
+          ["Escolham onde ficará", "2 min", "Guardem o envelope num lugar seguro e marquem a data no calendário para reencontrarem esta carta juntos."]
+        ],
+        close: "O que vocês esperam que continue vivo entre vocês quando abrirem esta carta?"
+      },
+      {
+        title: "24 Horas Sem Tela",
+        total: "24 horas",
+        why: "Este desafio leva a presença para a vida real. Sem distrações digitais, vocês têm espaço para escutar, conversar e perceber o tempo que dividem.",
+        intention: "Vivam um dia inteiro sem telas, com atenção e escuta. A ideia não é provar disciplina, e sim notar o que acontece quando a tela deixa de ocupar o encontro.",
+        prep: "Escolham uma data para cumprir as 24 horas completas. Organizem antes compromissos, necessidades de trabalho e situações urgentes. Combinem como manter contato de emergência sem transformar o telefone em distração.",
+        materials: ["Um período de 24 horas combinado pelos dois", "Atividades offline que vocês queiram fazer", "Um plano para necessidades e contatos urgentes"],
+        steps: [
+          ["Escolham o início e o fim", "Antes", "Definam um período exato de 24 horas, por exemplo, das 10h de sábado às 10h de domingo. Escolham uma data em que ambos possam cumprir o combinado."],
+          ["Preparem o que for necessário", "Antes", "Avisem as pessoas que precisam saber, resolvam tarefas que dependem de tela e separem jogos, livros, uma receita ou um passeio."],
+          ["Guardem as telas", "No início", "Desliguem ou guardem celulares, computadores, tablets e TV durante as 24 horas. Mantenham apenas o meio de contato urgente que combinaram."],
+          ["Vivam o tempo juntos", "24 h", "Conversem, escutem, cozinhem, caminhem ou descansem. Não planejem preencher cada minuto: percebam o que surge quando a atenção fica disponível."],
+          ["Conversem ao final", "10–15 min", "Contem o que foi diferente, o que sentiram falta e qual momento gostariam de repetir sem telas."]
+        ],
+        close: "Em que momento vocês sentiram a atenção voltar para o que estava acontecendo entre vocês?"
       },
       {
         title: "Momento de Massagem a Dois",
         total: "30 a 40 min",
-        why: "A jornada termina em cuidado, toque e integração. Não há mais nada a explicar ou produzir: apenas oferecer e receber atenção com respeito.",
+        why: "A jornada termina com um gesto de cuidado. Toque e presença integram o que vocês viveram sem exigir uma conversa ou um resultado novo.",
         intention: "O toque só é cuidado quando os dois querem. Perguntem, escutem os limites e deixem que a pessoa que recebe conduza o ritmo.",
-        prep: "A caixa traz uma venda e uma vela. Perguntem antes se a outra pessoa quer usar a venda; quem recebe pode tirá-la a qualquer momento. Coloquem a vela numa superfície firme, longe de papel, tecido e cabelo, e apaguem-na ao final. Não usem cera quente no corpo.",
-        materials: ["Venda da caixa para o momento de receber a massagem", "Vela da caixa para criar uma luz acolhedora", "Uma superfície estável e segura para apoiar a vela", "Creme ou óleo próprio para pele, se vocês já tiverem e quiserem usar; não é necessário"],
+        prep: "A caixa traz uma venda e uma vela. Combinem quem recebe primeiro e perguntem se quer usar a venda. Coloquem a vela numa superfície firme, longe de papel, tecido e cabelo. Apaguem-na ao final; não usem cera quente no corpo.",
+        materials: ["Venda da caixa para o momento de receber a massagem", "Vela da caixa para criar uma luz acolhedora", "Óleo sensorial citado no roteiro, se estiver incluído nesta caixa", "Uma superfície estável e segura para apoiar a vela"],
         steps: [
-          ["Peçam consentimento", "3 min", "Perguntem se ambos querem receber e oferecer uma massagem. Combinem as áreas confortáveis, as que devem ser evitadas e uma palavra simples para pausar ou parar."],
-          ["Preparem o ambiente", "5 min", "Ajustem a temperatura e a posição. Se quiserem, acendam a vela sobre uma base firme e segura, distante dos materiais da caixa e de tecidos."],
-          ["Escolham quem recebe primeiro", "1 min", "A pessoa que recebe decide se quer usar a venda. A venda pode ser retirada a qualquer momento; ninguém precisa explicar o próprio limite."],
-          ["Ofereçam o cuidado", "8–10 min", "Comecem com mãos ou ombros, usando pressão leve. Perguntem ‘assim está bom?’ e ajustem ao que a pessoa pedir. Não usem a vela nem cera quente sobre a pele."],
-          ["Troquem os papéis", "8–10 min", "Façam a troca apenas se ambos ainda quiserem. A pessoa que recebe continua orientando o toque e pode encerrar quando desejar."],
-          ["Fechem devagar", "3 min", "Apaguem a vela, tirem a venda se estiver em uso e agradeçam o gesto. Não precisam explicar a experiência; podem apenas ficar juntos em silêncio."]
+          ["Conversem e peçam consentimento", "3 min", "Perguntem se ambos querem receber e oferecer a massagem. Combinem as áreas confortáveis, as que devem ser evitadas e um sinal para pausar ou parar."],
+          ["Preparem o ambiente", "5 min", "Ajustem a temperatura e a posição. Se quiserem, acendam a vela sobre uma base firme, longe dos materiais da caixa e de tecidos."],
+          ["Escolham quem recebe primeiro", "1 min", "A pessoa que recebe decide se quer usar a venda. Ela pode tirá-la a qualquer momento, sem explicar o próprio limite."],
+          ["Ofereçam a massagem", "8–10 min", "Sigam uma orientação de massagem que seja confortável para ambos. Comecem com toque leve e perguntem se a pressão está boa. Usem óleo apenas se houver no kit e conforme as instruções do produto."],
+          ["Troquem os papéis", "8–10 min", "Invertam os papéis somente se os dois ainda quiserem. A pessoa que recebe continua orientando o toque e pode encerrar quando desejar."],
+          ["Fechem com calma", "3 min", "Apaguem a vela e tirem a venda. Agradeçam o gesto. Vocês podem ficar alguns instantes juntos em silêncio, sem precisar explicar a experiência."]
         ],
-        close: "Que gesto fez você se sentir cuidado — e como gostaria de receber esse cuidado outra vez?"
+        close: "Que gesto fez você se sentir cuidado — e como gostaria de receber esse cuidado outra vez?",
+        sourceNote: "O roteiro PDF menciona óleo sensorial, mas a lista de itens confirmados da caixa ainda precisa ser conferida."
       }
     ];
 
@@ -430,6 +444,7 @@
             <ol class="step-list">${item.steps.map(([title, time, copy]) => `
               <li><div><div class="step-top"><span class="step-title">${escapeHTML(title)}</span><span class="step-time">${escapeHTML(time)}</span></div><p class="step-copy">${escapeHTML(copy)}</p></div></li>
             `).join("")}</ol>
+            ${item.modes ? `<p class="eyebrow section-label" style="margin-top:34px">Escolham o modo de vocês</p><div class="mode-list">${item.modes.map((mode) => `<article class="mode-card"><h4>${escapeHTML(mode.name)}</h4><p class="mode-time">${escapeHTML(mode.time)}</p><p>${escapeHTML(mode.detail)}</p></article>`).join("")}</div>` : ""}
             <div class="closing"><p class="eyebrow">Para levar com vocês</p><p>${escapeHTML(item.close)}</p></div>
             ${item.sourceNote ? `<p class="method-note">${escapeHTML(item.sourceNote)} Esta página é um guia de apoio; as instruções impressas da caixa têm prioridade.</p>` : `<p class="method-note">As durações são sugestões. Se uma conversa pedir mais tempo, fiquem nela. As instruções impressas da caixa têm prioridade.</p>`}
             <div class="controls"><button type="button" id="previous" ${number === 1 ? "disabled" : ""}>← Anterior</button><button type="button" id="next" ${number === 10 ? "disabled" : ""}>Próxima →</button><button type="button" class="back" id="back">Voltar ao início</button></div>
