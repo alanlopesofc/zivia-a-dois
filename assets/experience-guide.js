@@ -59,7 +59,7 @@
         <p><strong>Combinados:</strong> ${escapeHTML(item.gameRules.agreements)}</p>
       </section>` : '';
     const modes = item.modes ? `<p class="eyebrow section-label" style="margin-top:34px">Escolham o modo de vocês</p><div class="mode-list">${item.modes.map((mode) => `<article class="mode-card"><h4>${escapeHTML(mode.name)}</h4><p class="mode-time">${escapeHTML(mode.time)}</p><p>${escapeHTML(mode.detail)}</p></article>`).join('')}</div>` : '';
-    const gameLink = item.gameLink ? `<a class="game-link" href="${escapeHTML(item.gameLink)}" target="_blank" rel="noopener">Abrir Mistério Total</a>` : '';
+    const gameLink = item.gameLink ? `<a class="game-link" href="${escapeHTML(item.gameLink)}" target="_blank" rel="noopener">Gerar caso no Mistério Total</a>` : '';
     const sourceNote = item.sourceNote ? `<p class="method-note">${escapeHTML(item.sourceNote)}</p>` : '';
 
     root.innerHTML = `<div class="detail-head">
@@ -84,7 +84,7 @@
           <section><h3>Antes de começar</h3><p>${escapeHTML(item.prep)}</p></section>
           <section><h3>O que separar</h3><ul class="materials">${item.materials.map((material) => `<li>${escapeHTML(material)}</li>`).join('')}</ul></section>
           ${gameLink ? `<section>${gameLink}</section>` : ''}
-          ${item.gameRules ? `<section><a class="rules-link" href="${escapeHTML(item.gameRules.linkTarget)}">Veja as regras aqui</a></section>` : ''}
+          ${item.gameRules ? `<section><a class="rules-link" href="${escapeHTML(item.gameRules.linkTarget)}" target="_blank" rel="noopener">Veja as regras aqui</a></section>` : ''}
           <p class="slow-note">Sem pressa. Façam uma etapa de cada vez e deixem espaço para o que surgir entre vocês.</p>
         </aside>
       </div>`;
