@@ -4,550 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8F4EE">
-  <meta name="description" content="Um guia para viver cada experiência ZIVIA com intenção, presença e cuidado.">
-  <title>Guia das experiências | ZIVIA</title>
+  <meta name="description" content="Um guia para viver cada experiência ZIVIA A Dois com intenção, presença e cuidado.">
+  <title>Guia das experiências | ZIVIA A Dois</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #F8F4EE;
-      --ivory: #F1E9DD;
-      --coffee: #322820;
-      --charcoal: #211D1A;
-      --sand: #DFD1BF;
-      --taupe: #9E866C;
-      --bronze: #9B7954;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Plus Jakarta Sans", Arial, sans-serif;
-      --edge: clamp(22px, 7vw, 108px);
-      --line: rgba(50, 40, 32, .18);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--coffee); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-    button, input { font: inherit; }
-    button { color: inherit; }
-    .wrap { width: min(1240px, calc(100% - var(--edge)*2)); margin-inline: auto; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .eyebrow { margin: 0; font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
-    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .brand { font-size: .8rem; font-weight: 600; letter-spacing: .22em; }
-    .edition { color: var(--taupe); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
-
-    .hero { min-height: min(680px, 82vh); display: grid; align-items: center; padding: 74px 0 68px; }
-    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .62fr); gap: clamp(40px, 8vw, 118px); align-items: center; }
-    .hero-copy { max-width: 720px; }
-    .hero .eyebrow { color: var(--bronze); }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 800px; margin: 25px 0; font: 500 clamp(3.4rem, 7.6vw, 7rem)/.92 var(--serif); letter-spacing: -.035em; }
-    h1 em { color: var(--bronze); font-weight: 500; }
-    .intro { max-width: 590px; margin-bottom: 30px; color: #64574b; }
-    .lookup { display: flex; max-width: 520px; gap: 10px; }
-    .lookup input { width: 120px; height: 56px; padding: 0 18px; border: 1px solid var(--line); border-radius: 3px; outline: none; background: #fffdf9; color: var(--coffee); font-size: 1.05rem; }
-    .lookup input:focus { border-color: var(--bronze); box-shadow: 0 0 0 3px rgba(155,121,84,.16); }
-    .lookup button { min-height: 56px; padding: 0 24px; border: 1px solid var(--coffee); border-radius: 3px; background: var(--coffee); color: var(--paper); cursor: pointer; font-size: .77rem; font-weight: 600; letter-spacing: .04em; transition: transform .18s, background .18s; }
-    .lookup button:hover { transform: translateY(-2px); background: var(--charcoal); }
-    .lookup button:active { transform: scale(.98); }
-    .error { min-height: 24px; margin: 10px 0 0; color: #8b3d2e; font-size: .82rem; }
-    .hint { margin: 2px 0 0; color: var(--taupe); font-size: .75rem; }
-
-    .journey { display: grid; justify-items: center; gap: 14px; }
-    .journey-ring { width: min(100%, 340px); aspect-ratio: 1; overflow: visible; }
-    .journey-ring .outer { fill: none; stroke: rgba(155,121,84,.23); stroke-width: 1; }
-    .journey-ring .inner { fill: none; stroke: rgba(155,121,84,.12); stroke-width: 1; }
-    .journey-ring .tick { fill: var(--sand); transition: fill .2s, r .2s; }
-    .journey-ring .tick.active { fill: var(--bronze); }
-    .journey-center { fill: var(--coffee); font: 500 62px var(--serif); text-anchor: middle; }
-    .journey-sub { fill: var(--taupe); font: 600 9px var(--sans); letter-spacing: 2px; text-anchor: middle; }
-    .journey-caption { max-width: 240px; margin: -2px 0 0; color: var(--taupe); font-size: .7rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
-
-    .number-row { padding: 22px 0 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .number-row .eyebrow { margin-bottom: 14px; }
-    .edition-picker { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 20px; }
-    .edition-choice { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; background: transparent; cursor: pointer; font-size: .73rem; }
-    .edition-choice:hover, .edition-choice[aria-pressed="true"] { border-color: var(--coffee); background: var(--coffee); color: var(--paper); }
-    .numbers { display: grid; grid-template-columns: repeat(10, minmax(36px, 1fr)); gap: 8px; }
-    .num { height: 42px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--coffee); cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
-    .num:hover, .num:focus-visible, .num[aria-current="step"] { border-color: var(--coffee); background: var(--coffee); color: var(--paper); }
-    .number-help { margin: 12px 0 0; color: var(--taupe); font-size: .75rem; }
-
-    .experience { display: none; padding: 88px 0 104px; }
-    .experience.open { display: block; animation: rise .4s ease both; }
-    .detail-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 28px; margin-bottom: 38px; border-bottom: 1px solid var(--line); }
-    .detail-head .eyebrow { color: var(--bronze); }
-    h2 { margin: 12px 0 0; font: 500 clamp(2.8rem, 6vw, 5.2rem)/.96 var(--serif); letter-spacing: -.02em; }
-    .ordinal { color: var(--sand); font: 500 clamp(4rem, 7vw, 5.5rem)/.8 var(--serif); }
-    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .62fr); gap: clamp(38px, 8vw, 112px); align-items: start; }
-    .detail-copy { max-width: 720px; }
-    .detail-copy h3, .side h3 { margin: 0 0 12px; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-    .why { max-width: 660px; margin-bottom: 34px; font: 500 1.55rem/1.35 var(--serif); }
-    .intention { margin: 0 0 35px; padding: 18px 20px; border-left: 2px solid var(--bronze); background: var(--ivory); color: #51473f; }
-    .section-label { margin-bottom: 13px; }
-    .step-list { padding: 0; margin: 0; list-style: none; counter-reset: step; }
-    .step-list li { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 14px; padding: 19px 0; border-top: 1px solid var(--line); counter-increment: step; }
-    .step-list li::before { content: counter(step, decimal-leading-zero); padding-top: 3px; color: var(--bronze); font-size: .7rem; letter-spacing: .08em; }
-    .step-top { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
-    .step-title { color: var(--coffee); font-weight: 600; }
-    .step-time { flex: 0 0 auto; color: var(--taupe); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; }
-    .step-copy { margin: 4px 0 0; color: #5f544a; }
-    .mode-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 26px 0 0; }
-    .mode-card { padding: 17px; border: 1px solid var(--line); background: rgba(241,233,221,.45); }
-    .mode-card h4 { margin: 0 0 8px; font: 500 1.25rem/1.15 var(--serif); }
-    .mode-card .mode-time { margin: 0 0 9px; color: var(--bronze); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
-    .mode-card p { margin: 0; color: #5f544a; font-size: .78rem; line-height: 1.55; }
-    .closing { padding: 20px 22px; margin: 26px 0 0; border: 1px solid var(--line); background: rgba(241,233,221,.55); }
-    .closing .eyebrow { margin-bottom: 8px; color: var(--bronze); }
-    .closing p:last-child { margin-bottom: 0; font: 500 1.25rem/1.35 var(--serif); }
-    .method-note { padding-top: 14px; margin: 26px 0 0; border-top: 1px solid var(--line); color: #76695d; font-size: .72rem; }
-    .side { padding: 25px; border-top: 2px solid var(--bronze); background: var(--ivory); }
-    .side section + section { padding-top: 22px; margin-top: 22px; border-top: 1px solid rgba(50,40,32,.14); }
-    .side p { margin: 0; color: #5f544a; font-size: .88rem; }
-    .materials { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
-    .materials li { display: grid; grid-template-columns: 8px 1fr; gap: 9px; color: #5f544a; font-size: .83rem; line-height: 1.45; }
-    .materials li::before { width: 5px; height: 5px; margin-top: .55em; border-radius: 50%; background: var(--bronze); content: ""; }
-    .slow-note { padding: 15px 17px; margin-top: 20px; background: var(--paper); color: #65584c; font-size: .78rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 20px; margin-top: 38px; border-top: 1px solid var(--line); }
-    .controls button { min-height: 46px; padding: 0 15px; border: 1px solid var(--line); border-radius: 3px; background: transparent; cursor: pointer; font-size: .75rem; }
-    .controls button:hover:not(:disabled) { border-color: var(--coffee); }
-    .controls button:disabled { opacity: .4; cursor: default; }
-    .controls .back { margin-left: auto; }
-    .footer { display: flex; justify-content: space-between; gap: 20px; padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--taupe); font-size: .7rem; letter-spacing: .07em; }
-    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    @media (max-width: 860px) {
-      :root { --edge: 30px; }
-      .hero { min-height: 0; padding: 64px 0 58px; }
-      .hero-layout { grid-template-columns: minmax(0,1fr) 250px; gap: 26px; }
-      h1 { font-size: clamp(3rem, 8vw, 5rem); }
-      .journey-ring { width: 240px; }
-      .detail-grid { gap: 38px; }
-    }
-    @media (max-width: 620px) {
-      :root { --edge: 22px; }
-      .topline { padding: 18px 0; }
-      .topline .edition { max-width: 190px; text-align: right; line-height: 1.4; }
-      .hero { padding: 55px 0 42px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 20px; }
-      h1 { max-width: 540px; margin: 18px 0; font-size: clamp(3.1rem, 15vw, 4.5rem); }
-      .intro { margin-bottom: 22px; font-size: .92rem; }
-      .lookup { display: grid; grid-template-columns: 92px minmax(0,1fr); }
-      .lookup input, .lookup button { width: 100%; }
-      .lookup button { padding: 0 10px; }
-      .error { min-height: 20px; }
-      .journey { grid-template-columns: 86px 1fr; justify-items: start; gap: 15px; margin-top: 2px; }
-      .journey-ring { width: 86px; }
-      .journey-ring .journey-center { font-size: 54px; }
-      .journey-ring .journey-sub { font-size: 8px; letter-spacing: 1.3px; }
-      .journey-caption { max-width: 180px; align-self: center; text-align: left; font-size: .64rem; }
-      .number-row { padding: 20px 0 22px; }
-      .numbers { grid-template-columns: repeat(5, minmax(42px,1fr)); gap: 7px; }
-      .num { height: 46px; }
-      .experience { padding: 62px 0 72px; }
-      .detail-head { align-items: center; padding-bottom: 21px; margin-bottom: 25px; }
-      h2 { max-width: 490px; font-size: clamp(2.8rem, 12vw, 4rem); }
-      .ordinal { font-size: 3.3rem; }
-      .detail-grid { grid-template-columns: 1fr; gap: 26px; }
-      .side { grid-row: 1; padding: 20px; }
-      .side section + section { padding-top: 17px; margin-top: 17px; }
-      .why { font-size: 1.4rem; }
-      .step-list li { grid-template-columns: 29px minmax(0,1fr); gap: 10px; padding: 16px 0; }
-      .step-top { display: block; }
-      .step-time { display: block; margin-top: 3px; }
-      .mode-list { grid-template-columns: 1fr; }
-      .controls .back { margin-left: 0; }
-      .footer { flex-direction: column; gap: 5px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/experience-guide.css">
 </head>
 <body>
   <header class="topline wrap">
     <span class="brand">ZIVIA</span>
-    <span class="edition">Guia das experiências · Casais, amigos e família</span>
+    <span class="edition">A Dois · Guia das experiências</span>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="main-title">
       <div class="hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow">Três edições · dez experiências em cada jornada</p>
+          <p class="eyebrow">Dez experiências · A Dois</p>
           <h1 id="main-title">O próximo passo é <em>se encontrar.</em></h1>
-          <p class="intro">Escolham a edição e digitem o número da experiência. Cada roteiro explica por que ele existe e como vivê-lo com presença — sem pressa, no ritmo de vocês.</p>
+          <p class="intro">Escolham o número que aparece no card da caixa. Cada experiência tem um motivo, uma intenção e um roteiro para ser vivido com presença — sem pressa, no ritmo de vocês.</p>
           <form class="lookup" id="lookup">
             <label class="sr-only" for="experience-number">Número da experiência, de 1 a 10</label>
             <input id="experience-number" name="number" type="number" inputmode="numeric" min="1" max="10" placeholder="01" required>
             <button type="submit">Abrir experiência</button>
           </form>
           <p class="error" id="error" role="status" aria-live="polite"></p>
-          <p class="hint">Primeiro, escolham a edição. Depois, digitem um número de 1 a 10.</p>
+          <p class="hint">Digitem um número de 1 a 10.</p>
         </div>
-        <aside class="journey" aria-label="Indicador da jornada escolhida, com dez experiências">
+        <aside class="journey" aria-label="Indicador das dez experiências desta edição">
           <svg class="journey-ring" viewBox="0 0 240 240" role="img" aria-labelledby="journey-title journey-desc">
-            <title id="journey-title">Dez experiências, uma jornada a dois</title>
-            <desc id="journey-desc">O número selecionado aparece no centro do círculo.</desc>
+            <title id="journey-title">Dez experiências · A Dois</title>
+            <desc id="journey-desc">O número escolhido aparece no centro do círculo.</desc>
             <circle class="outer" cx="120" cy="120" r="105"></circle>
             <circle class="inner" cx="120" cy="120" r="82"></circle>
             <g id="journey-ticks"></g>
             <text class="journey-center" id="journey-center" x="120" y="119">10</text>
             <text class="journey-sub" id="journey-sub" x="120" y="140">EXPERIÊNCIAS</text>
           </svg>
-          <p class="journey-caption" id="journey-caption">Escolha uma edição para começar</p>
+          <p class="journey-caption" id="journey-caption">Uma jornada para viver juntos</p>
         </aside>
       </div>
     </section>
-    <section class="number-row wrap" aria-label="Escolha numerada">
-      <p class="eyebrow">Escolham a edição</p>
-      <div class="edition-picker" id="edition-picker" role="group" aria-label="Edição das experiências">
-        <button class="edition-choice" type="button" data-edition="casais" aria-pressed="true">Casais</button>
-        <button class="edition-choice" type="button" data-edition="amigos" aria-pressed="false">Amigos</button>
-        <button class="edition-choice" type="button" data-edition="familia" aria-pressed="false">Família</button>
-      </div>
+    <section class="number-row wrap" aria-label="Escolha numerada desta edição">
       <p class="eyebrow">Ou escolham juntos</p>
       <div class="numbers" id="numbers"></div>
       <p class="number-help">Os nomes aparecem depois que vocês abrem cada experiência.</p>
     </section>
     <section class="experience wrap" id="experience" aria-live="polite" aria-atomic="true"></section>
   </main>
-  <footer class="footer wrap"><span>ZIVIA · FEEL AGAIN</span><span>Uma pausa para viverem juntos.</span></footer>
-  <script>
-    const casalExperiences = [
-      {
-        title: "Jogo ZIVIA Conexão à Dois",
-        total: "30 min a 2 h, conforme o modo",
-        why: "A jornada começa com o que a ZIVIA quer criar: um espaço para rir, conversar, se descobrir e voltar a prestar atenção um no outro.",
-        intention: "Joguem como um time. A pontuação serve para dar ritmo à partida; não mede o amor, a intimidade nem o valor de nenhum dos dois.",
-        prep: "Encontrei no Drive uma regra de 54 cartas em cinco categorias, atualizada depois de um documento anterior com 30 cartas e quatro categorias. A preparação e os modos abaixo seguem a versão mais recente encontrada. Antes de começar, confiram se a quantidade e as cores correspondem às cartas da caixa de vocês.",
-        materials: ["Cartas amarelas: Diversão", "Cartas vermelhas: Romance", "Cartas azuis: Conexão", "Cartas verdes: Descoberta", "Cartas roxas: Descoberta Real"],
-        steps: [
-          ["Façam um acordo para jogar em parceria", "3 min", "Guardem os celulares. Combinem que qualquer carta pode ser passada sem explicação e que uma resposta não será corrigida nem usada como cobrança."],
-          ["Separem e embaralhem as cartas", "5 min", "Organizem as cinco categorias em pilhas: amarelas, vermelhas, azuis, verdes e roxas. Embaralhem cada pilha separadamente."],
-          ["Escolham o modo e distribuam", "5 min", "Vejam as opções abaixo. Escolham pelo tempo e pelo clima que têm hoje; depois, cada um retira as cartas indicadas para aquele modo."],
-          ["Alternem as rodadas", "No ritmo escolhido", "Quem está na vez escolhe uma carta, lê e faz o desafio ou responde à pergunta. O outro escuta e depois troca de vez. Cartas roxas podem substituir ou entrar entre outras cartas, conforme o modo."],
-          ["Marquem pontos sem avaliar um ao outro", "Durante a partida", "A regra encontrada sugere que a pessoa parceira dê de 1 a 3 pontos pela rodada. Usem a pontuação como brincadeira sobre a carta vivida, nunca como nota para a pessoa."],
-          ["Fechem celebrando o que descobriram", "5 min", "Somem os pontos em conjunto, se quiserem acompanhar a meta do modo. Cada um compartilha uma coisa que gostou de ouvir ou viver; o resultado é dos dois."]
-        ],
-        modes: [
-          {name:"Clássico", time:"1h30 a 2h · meta conjunta: 40", detail:"Cada pessoa tira duas cartas de cada cor principal (amarela, vermelha, azul e verde). São 16 cartas no total para a partida. Deixem as roxas separadas; podem trocar uma carta por uma roxa durante o jogo."},
-          {name:"Speed", time:"Cerca de 45 min · meta conjunta: 30", detail:"Cada pessoa tira uma carta de cada cor principal e duas roxas. Façam até três minutos por carta e misturem as roxas livremente."},
-          {name:"Romântico", time:"Sem limite fixo · meta conjunta: 35", detail:"Cada pessoa tira duas cartas vermelhas, duas azuis e quatro roxas. Vivam as cartas sem pressa, com foco em romance, conexão e descoberta."},
-          {name:"Desafio", time:"Cerca de 1h · meta conjunta: 30", detail:"Cada pessoa tira duas cartas amarelas, duas verdes e duas roxas. Priorizem diversão e descobertas leves."},
-          {name:"Descoberta", time:"Cerca de 30 min · meta conjunta: 25", detail:"Cada pessoa tira seis cartas roxas. Respondam com honestidade leve, em um ou dois minutos por carta, e façam na hora qualquer ação simples que a carta propuser."}
-        ],
-        close: "O que você descobriu sobre a pessoa que já conhece tão bem?",
-        sourceNote: "A regra mais recente encontrada no Drive descreve 54 cartas e cinco categorias. Há uma versão anterior com 30 cartas e quatro categorias; confirmem que a regra mais recente corresponde ao baralho desta caixa."
-      },
-      {
-        title: "Playlist da Nossa História",
-        total: "45 a 60 min",
-        why: "As músicas marcam fases da relação e guardam lembranças que às vezes ficam sem palavras. A playlist dá forma à história que vocês vivem juntos.",
-        intention: "Escolham músicas que marcaram a relação e escutem as lembranças um do outro. A mesma canção pode significar coisas diferentes para cada pessoa.",
-        prep: "Cada um escolhe músicas que marcaram fases do relacionamento. Tenham um celular, computador ou aparelho para montar e ouvir a playlist.",
-        materials: ["Celular ou computador para criar a playlist", "Acesso às músicas escolhidas", "Fones ou caixa de som, conforme preferirem"],
-        steps: [
-          ["Escolham as músicas", "10–15 min", "Cada pessoa separa faixas que marcaram fases ou momentos da relação. Não tentem escolher a música perfeita: escolham a que traz uma lembrança verdadeira."],
-          ["Montem a playlist", "5 min", "Juntem as escolhas numa lista. Organizem as músicas na ordem em que a história de vocês faz sentido hoje."],
-          ["Escutem com presença", "20–30 min", "Deixem as músicas tocar sem fazer outra atividade ao mesmo tempo. Quem escolheu a faixa conta a lembrança quando quiser; o outro escuta até o fim."],
-          ["Perguntem o que aquela música guarda", "10 min", "Conversem sobre a fase, o sentimento ou o detalhe que cada um associa à canção. Acolham as diferenças entre as lembranças."],
-          ["Acrescentem a música de agora", "5 min", "Escolham uma faixa que represente a fase atual e deem um nome à playlist para voltarem a ela depois."]
-        ],
-        close: "Que música faz você lembrar de uma versão de vocês que merece ser reencontrada?"
-      },
-      {
-        title: "Noite da Primeira Vez",
-        total: "60 a 90 min, ou o tempo do encontro de vocês",
-        why: "Recriar o primeiro encontro convida vocês a olhar para o começo com os olhos de agora: o que chamou atenção, o que mudou e o que continua vivo.",
-        intention: "Não tentem copiar cada detalhe. Escolham alguns sinais daquele primeiro encontro e deem espaço para conhecer de novo a pessoa que está diante de vocês.",
-        prep: "Lembrem onde foi o primeiro encontro e escolham quais elementos querem recriar: roupas, menu, playlist ou clima. Se algo não puder ser repetido, adaptem para a casa ou para outro lugar possível.",
-        materials: ["Roupas que lembrem o primeiro encontro, se quiserem", "Ingredientes ou menu inspirado naquela ocasião", "Músicas ou playlist associadas ao começo da relação"],
-        steps: [
-          ["Voltem à lembrança do começo", "5 min", "Cada um conta o que mais lembra do primeiro encontro: o lugar, uma fala, uma expectativa ou um detalhe que o outro talvez não tenha percebido."],
-          ["Escolham o que vão recriar", "10 min", "Decidam juntos quais elementos querem trazer para hoje. Um detalhe significativo vale mais do que tentar refazer tudo com perfeição."],
-          ["Preparem o encontro", "20–30 min", "Escolham as roupas, o menu e a playlist. Dividam os preparativos e deixem espaço para que cada um acrescente um detalhe próprio."],
-          ["Encontrem-se de novo", "20–30 min", "Comecem como se estivessem chegando para aquele primeiro encontro. Guardem os celulares, olhem um para o outro e conversem sem correr para a próxima tarefa."],
-          ["Olhem para a história de vocês", "10 min", "Contem o que sentiram naquela época e o que sentem agora. Nomeiem algo que admiram na relação de hoje."]
-        ],
-        close: "O que você gostaria que aquela versão de vocês soubesse sobre o que construíram até aqui?"
-      },
-      {
-        title: "Caça ao Tesouro de Memórias",
-        total: "35 a 45 min",
-        why: "Voltar à história que vocês construíram cria um terreno emocional seguro. As lembranças ajudam a reconhecer o ‘nós’ que ainda está aqui.",
-        intention: "Não procurem a lembrança mais impressionante. Procurem o que ela significa para cada um e escutem as duas versões da história.",
-        prep: "Escolham alguns objetos que remetam a momentos importantes. Usem o bloco de notas que veio na caixa para escrever dicas e espalhem-nas pela casa, levando às lembranças escolhidas.",
-        materials: ["Bloco de notas da caixa para escrever as dicas", "Objetos que lembrem momentos importantes", "Caneta, se quiserem escrever as pistas à mão"],
-        steps: [
-          ["Escolham as memórias", "5 min", "Cada um separa objetos que tragam momentos importantes. Podem ser simples: uma lembrança não precisa ser valiosa para ter significado."],
-          ["Escrevam as dicas", "8–10 min", "No bloco de notas da caixa, escrevam pistas que levem aos objetos. Criem dicas possíveis de decifrar juntos, sem transformar a busca numa prova."],
-          ["Espalhem as pistas", "5 min", "Deixem as pistas e os objetos em locais seguros e fáceis de alcançar. Confiram o percurso antes de começar."],
-          ["Procurem juntos", "10–15 min", "Leiam uma dica por vez, conversem sobre o que ela lembra e encontrem o objeto. Sem cronômetro: deixem a curiosidade guiar a busca."],
-          ["Contem a história do objeto", "10 min", "Quem escolheu conta por que aquele momento ficou na memória. Depois, o outro conta o que lembra ou sentiu naquela ocasião."],
-          ["Escolham o que levar adiante", "2 min", "Cada um diz uma memória que gostaria de reviver ou um gesto que gostaria de repetir."]
-        ],
-        close: "Qual dessas lembranças fez vocês se reconhecerem como casal outra vez?"
-      },
-      {
-        title: "Desafio dos Sentidos",
-        total: "25 a 35 min",
-        why: "A experiência desacelera a conversa e chama a atenção para sabores, texturas e aromas. A presença começa quando vocês param para perceber.",
-        intention: "Não é uma competição de adivinhação. Descrevam o que percebem, respeitem os limites e descubram como cada um sente o mesmo estímulo.",
-        prep: "Separem sabores, texturas e aromas escolhidos por vocês. Perguntem antes sobre alergias e preferências. Combinem o uso da venda da caixa: quem não quiser usá-la pode fechar os olhos ou não participar daquela rodada.",
-        materials: ["Venda da caixa, se ambos concordarem em usá-la", "Pequenas porções de alimentos escolhidos por vocês", "Itens com aromas e texturas diferentes, seguros para ambos"],
-        steps: [
-          ["Combinem os limites", "3 min", "Perguntem o que cada um aceita provar, cheirar ou tocar. Verifiquem alergias e deixem claro que qualquer item pode ser recusado."],
-          ["Preparem as escolhas", "5 min", "Uma pessoa separa alguns itens sem mostrar ao parceiro. Usem somente coisas conhecidas e seguras para os dois."],
-          ["Percebam sem olhar", "8–10 min", "Se estiver confortável, a pessoa fecha os olhos ou usa a venda. Ofereçam um item por vez e convidem-na a descrever aroma, textura ou sabor antes de adivinhar."],
-          ["Troquem de lugar", "8–10 min", "Invertam os papéis e façam a outra pessoa escolher os itens. Deixem que cada um diga quando quer continuar ou encerrar."],
-          ["Compartilhem o que sentiram", "3 min", "Contem qual sensação surpreendeu, trouxe uma lembrança ou fez vocês prestarem atenção de outro jeito."]
-        ],
-        close: "O que você percebeu quando teve tempo de sentir antes de tentar acertar?"
-      },
-      {
-        title: "Maratona de Filmes Temáticos",
-        total: "Até 3 horas, conforme os filmes escolhidos",
-        why: "Cada pessoa escolhe um filme dentro de um tema comum. Assistir à escolha do outro é um convite à empatia: conhecer seus gostos e o que o toca.",
-        intention: "Assistam ao filme escolhido pelo outro com curiosidade. Não precisam gostar das mesmas coisas; precisam dar espaço para que o outro conte por que aquilo importa.",
-        prep: "Escolham um tema específico e separem um filme para cada pessoa. Reservem um tempo total de até três horas e deixem à mão os sacos de pipoca de papel que vieram na caixa.",
-        materials: ["Sacos de pipoca de papel da caixa", "Milho e ingredientes de preparo que vocês escolherem", "Um filme escolhido por cada pessoa dentro do tema", "Acesso aos filmes e uma tela"],
-        steps: [
-          ["Escolham um tema", "10 min", "Decidam um tema específico que permita duas escolhas: uma para cada pessoa. Pode ser um gênero, uma época ou um assunto de que ambos queiram se aproximar."],
-          ["Apresentem os filmes", "5 min", "Cada um conta por que escolheu aquele filme e o que gostaria que o outro percebesse nele."],
-          ["Preparem a pipoca", "10 min", "Usem os sacos de pipoca da caixa e preparem a pipoca conforme o modo indicado. Enquanto isso, deixem o ambiente confortável e guardem os celulares."],
-          ["Assistam às duas escolhas", "Até 2h30", "Comecem por um filme e depois assistam ao outro, mantendo o tempo total do encontro em até três horas. Fiquem presentes, sem obrigação de comentar durante a sessão."],
-          ["Conversem com curiosidade", "10 min", "Cada pessoa conta uma cena, personagem ou sentimento que ficou. Perguntem ao outro o que o filme escolhido diz sobre seus gostos."]
-        ],
-        close: "O que você entendeu do universo do outro ao assistir ao filme que ele escolheu?"
-      },
-      {
-        title: "Lista dos 10 Sonhos a Dois",
-        total: "25 a 30 min",
-        why: "Depois de se encontrarem no presente, vocês abrem um horizonte comum. Nomear sonhos transforma desejo em possibilidade compartilhada.",
-        intention: "Escrevam dez sonhos em dez minutos. Escolham um para começar hoje com um passo pequeno, possível e escolhido pelos dois.",
-        prep: "Separem papel e caneta. Reservem dez minutos sem interrupções para a lista. Sonhos podem ser grandes, cotidianos, simples ou ainda sem plano definido.",
-        materials: ["Papel", "Caneta", "10 minutos sem interrupções"],
-        steps: [
-          ["Imaginem o que gostariam de viver", "2 min", "Pensem em experiências, lugares, aprendizados ou rituais que fariam sentido para vocês. Por enquanto, não avaliem custo ou dificuldade."],
-          ["Escrevam dez sonhos", "10 min", "Anotem juntos dez coisas que querem viver. Alternem as ideias e deem espaço para que cada um conte por que aquele sonho importa."],
-          ["Leiam a lista em voz alta", "5 min", "Reparem no que surpreendeu, no que apareceu nas duas vozes e no que gostariam de perguntar com mais calma."],
-          ["Escolham um para começar hoje", "5 min", "Definam uma ação pequena que possam fazer ainda hoje para aproximar um sonho — pesquisar algo, enviar uma mensagem ou reservar uma data."],
-          ["Guardem a lista", "2 min", "Deixem o papel em um lugar onde possam voltar a ele e marcar os passos que forem dando juntos."]
-        ],
-        close: "Qual sonho vocês podem começar a aproximar ainda hoje?"
-      },
-      {
-        title: "Carta para o Futuro",
-        total: "35 a 45 min",
-        why: "Esta experiência transforma o encontro em intenção. Vocês registram sonhos, medos e promessas para o casal que serão daqui a um ano.",
-        intention: "Escrevam juntos para o futuro com verdade e cuidado. A carta não precisa prometer que tudo será perfeito; ela pode lembrar o que vocês querem proteger e viver.",
-        prep: "A caixa tem duas folhas de papel ofício, canetas e envelopes. Separem esses materiais, escolham um lugar tranquilo e combinem a data em que vão abrir a carta, daqui a um ano.",
-        materials: ["As duas folhas de papel ofício da caixa", "As canetas da caixa", "Um envelope da caixa para guardar a carta"],
-        steps: [
-          ["Cheguem juntos à conversa", "5 min", "Sentem-se lado a lado ou frente a frente. Cada um compartilha o que gostaria que o casal do futuro lembrasse desta fase."],
-          ["Escrevam uma carta em conjunto", "20–25 min", "Usem as duas folhas para contar sonhos, medos e promessas que queiram fazer um ao outro. Alternem a escrita ou escrevam ao mesmo tempo; leiam cada trecho com atenção."],
-          ["Releiam e acrescentem", "5 min", "Leiam a carta juntos. Acrescentem o que faltar e deixem de fora qualquer promessa que pareça uma obrigação ou cobrança."],
-          ["Guardem no envelope", "3 min", "Dobrem as folhas e coloquem a carta no envelope da caixa. Escrevam do lado de fora a data para abrir, daqui a um ano."],
-          ["Escolham onde ficará", "2 min", "Guardem o envelope num lugar seguro e marquem a data no calendário para reencontrarem esta carta juntos."]
-        ],
-        close: "O que vocês esperam que continue vivo entre vocês quando abrirem esta carta?"
-      },
-      {
-        title: "24 Horas Sem Tela",
-        total: "24 horas",
-        why: "Este desafio leva a presença para a vida real. Sem distrações digitais, vocês têm espaço para escutar, conversar e perceber o tempo que dividem.",
-        intention: "Vivam um dia inteiro sem telas, com atenção e escuta. A ideia não é provar disciplina, e sim notar o que acontece quando a tela deixa de ocupar o encontro.",
-        prep: "Escolham uma data para cumprir as 24 horas completas. Organizem antes compromissos, necessidades de trabalho e situações urgentes. Combinem como manter contato de emergência sem transformar o telefone em distração.",
-        materials: ["Um período de 24 horas combinado pelos dois", "Atividades offline que vocês queiram fazer", "Um plano para necessidades e contatos urgentes"],
-        steps: [
-          ["Escolham o início e o fim", "Antes", "Definam um período exato de 24 horas, por exemplo, das 10h de sábado às 10h de domingo. Escolham uma data em que ambos possam cumprir o combinado."],
-          ["Preparem o que for necessário", "Antes", "Avisem as pessoas que precisam saber, resolvam tarefas que dependem de tela e separem jogos, livros, uma receita ou um passeio."],
-          ["Guardem as telas", "No início", "Desliguem ou guardem celulares, computadores, tablets e TV durante as 24 horas. Mantenham apenas o meio de contato urgente que combinaram."],
-          ["Vivam o tempo juntos", "24 h", "Conversem, escutem, cozinhem, caminhem ou descansem. Não planejem preencher cada minuto: percebam o que surge quando a atenção fica disponível."],
-          ["Conversem ao final", "10–15 min", "Contem o que foi diferente, o que sentiram falta e qual momento gostariam de repetir sem telas."]
-        ],
-        close: "Em que momento vocês sentiram a atenção voltar para o que estava acontecendo entre vocês?"
-      },
-      {
-        title: "Momento de Massagem a Dois",
-        total: "30 a 40 min",
-        why: "A jornada termina com um gesto de cuidado. Toque e presença integram o que vocês viveram sem exigir uma conversa ou um resultado novo.",
-        intention: "O toque só é cuidado quando os dois querem. Perguntem, escutem os limites e deixem que a pessoa que recebe conduza o ritmo.",
-        prep: "A caixa traz uma venda e uma vela. Combinem quem recebe primeiro e perguntem se quer usar a venda. Coloquem a vela numa superfície firme, longe de papel, tecido e cabelo. Apaguem-na ao final; não usem cera quente no corpo.",
-        materials: ["Venda da caixa para o momento de receber a massagem", "Vela da caixa para criar uma luz acolhedora", "Óleo sensorial citado no roteiro, se estiver incluído nesta caixa", "Uma superfície estável e segura para apoiar a vela"],
-        steps: [
-          ["Conversem e peçam consentimento", "3 min", "Perguntem se ambos querem receber e oferecer a massagem. Combinem as áreas confortáveis, as que devem ser evitadas e um sinal para pausar ou parar."],
-          ["Preparem o ambiente", "5 min", "Ajustem a temperatura e a posição. Se quiserem, acendam a vela sobre uma base firme, longe dos materiais da caixa e de tecidos."],
-          ["Escolham quem recebe primeiro", "1 min", "A pessoa que recebe decide se quer usar a venda. Ela pode tirá-la a qualquer momento, sem explicar o próprio limite."],
-          ["Ofereçam a massagem", "8–10 min", "Sigam uma orientação de massagem que seja confortável para ambos. Comecem com toque leve e perguntem se a pressão está boa. Usem óleo apenas se houver no kit e conforme as instruções do produto."],
-          ["Troquem os papéis", "8–10 min", "Invertam os papéis somente se os dois ainda quiserem. A pessoa que recebe continua orientando o toque e pode encerrar quando desejar."],
-          ["Fechem com calma", "3 min", "Apaguem a vela e tirem a venda. Agradeçam o gesto. Vocês podem ficar alguns instantes juntos em silêncio, sem precisar explicar a experiência."]
-        ],
-        close: "Que gesto fez você se sentir cuidado — e como gostaria de receber esse cuidado outra vez?",
-        sourceNote: "O roteiro PDF menciona óleo sensorial, mas a lista de itens confirmados da caixa ainda precisa ser conferida."
-      }
-    ];
-
-    const amigosExperiences = [
-      {title:"Jogo ZIVIA — Mistério Total",total:"20 a 30 min no modo Rápido; demais modos variam",why:"Um mistério compartilhado transforma curiosidade em conversa. A graça está em observar como o grupo combina pistas, discorda e constrói uma hipótese em conjunto.",intention:"Investiguem com espírito de equipe e deixem espaço para ideias diferentes. O jogo não mede inteligência; cada pessoa pode participar no próprio ritmo.",prep:"A regra encontrada indica grupos de 4 a 6 pessoas contando quem conduz pelo aplicativo (3 a 5 detetives). Escolham modo e tema no app, leiam a história pública sem abrir a solução e organizem as cartas conforme o número de participantes.",materials:["Aplicativo Mistério Total (ziviaexperiencias.com.br/misterio-total/)","Baralho Mistério Total da caixa","4 a 6 pessoas no total, incluindo quem conduz o app","Moedas, pistas e folhas para anotações, se a edição trouxer"],steps:[["Escolham quem conduz e o modo","3 min","Uma pessoa abre o aplicativo e conduz a partida. Escolham Rápido, Estratégico, Festa ou Blitz conforme o tempo e o grupo; a regra também descreve jogar pelo app com o baralho."],["Preparem o caso","5 min","No app, escolham a edição e um tema. Leiam em voz alta a história pública, conheçam suspeitos e elemento central e mantenham a solução escondida."],["Distribuam e investiguem","20–30 min ou modo escolhido","Distribuam cartas conforme a tabela do manual. A cada rodada, cada detetive pode fazer uma pergunta de sim ou não; usem as respostas e pistas para conversar e deduzir."],["Decidam quando pedir uma pista","Durante a partida","A equipe pode comprar pistas com as moedas compartilhadas. A regra informa faixas de custo por nível; confiram os valores mostrados no jogo antes de comprar."],["Revelem o desfecho","Ao concluir","Quando resolverem o caso ou decidirem encerrar, abram a solução no app. Conversem sobre qual pista mudou a hipótese do grupo."]],close:"Qual detalhe fez o grupo mudar de ideia?",sourceNote:"O manual consultado não define saldo inicial de moedas nem os efeitos das cartas de ação. Usem o que a edição física/app mostrar e não deduzam esses detalhes."},
-      {title:"Escolha uma Música e Explique o Porquê",total:"30 a 45 min",why:"Uma música pode dizer algo que a conversa cotidiana não encontra. Ouvir a escolha de cada amigo é conhecer a história por trás do gosto.",intention:"Escolham uma canção que represente algo de vocês agora. Escutem a explicação sem ironia e sem tentar adivinhar antes da hora.",prep:"Combinem uma música por pessoa e deixem uma fila pronta. Usem o papel de anotações da caixa, se quiserem registrar recomendações.",materials:["Celular ou aparelho de som","Acesso às músicas escolhidas","Bloco de notas da caixa, opcional"],steps:[["Façam as escolhas","5–10 min","Cada pessoa escolhe uma música que a represente ou conte algo importante sobre si neste momento."],["Escutem sem interromper","Conforme a playlist","Toquem uma música por vez. Enquanto ela toca, o grupo escuta; ninguém precisa explicar antes de terminar."],["Contem a história","2–3 min por pessoa","Quem escolheu conta por que a música foi escolhida, que lembrança acompanha e o que gostaria que os amigos percebessem."],["Façam perguntas de curiosidade","5–10 min","O grupo pode perguntar sobre a história, sem julgar o gosto nem transformar o momento em debate."],["Guardem descobertas","5 min","Anotem músicas que querem ouvir depois e cada um nomeia algo novo que conheceu sobre alguém."]],close:"Que música de outra pessoa ficou com você, e por quê?"},
-      {title:"Compartilhamento de Viagens: a Melhor e a Pior",total:"35 a 50 min",why:"Histórias de viagem mostram o que diverte, desafia e surpreende cada pessoa. Até um imprevisto pode virar memória quando é contado em grupo.",intention:"Compartilhem uma viagem muito boa e outra difícil com leveza. Acolham a experiência do outro mesmo que vocês tivessem reagido de outro jeito.",prep:"Peçam que cada pessoa separe duas histórias e, se quiser, uma foto ou objeto que ajude a lembrar.",materials:["Fotos ou objetos de viagem, opcionais","Espaço para sentar e conversar","Bloco de notas da caixa, opcional"],steps:[["Escolham as histórias","5 min","Cada pessoa decide qual viagem foi a melhor e qual foi a mais difícil ou engraçada de contar."],["Contem a melhor","2–3 min por pessoa","Descrevam um momento específico, quem estava junto e o que tornou aquela viagem especial."],["Contem a mais difícil","2–3 min por pessoa","Compartilhem o imprevisto com o nível de detalhe confortável. O grupo pode rir com a pessoa, nunca dela."],["Façam perguntas","10 min","Perguntem o que a história ensinou, o que fariam diferente ou qual parte virou uma boa lembrança depois."],["Escolham uma próxima aventura","5 min","Cada pessoa diz uma viagem que gostaria de viver com o grupo, sem precisar planejar tudo agora."]],close:"Que história de viagem você gostaria que seus amigos lembrassem por muito tempo?"},
-      {title:"Presente de Grego",total:"30 a 45 min",why:"O humor compartilhado aproxima quando todos se sentem seguros para brincar. Defender um objeto absurdo exercita criatividade e cumplicidade.",intention:"A brincadeira é sobre o objeto inventado, nunca sobre características sensíveis de alguém. Todo mundo pode passar ou escolher um presente neutro.",prep:"Combinem um valor baixo ou usem objetos sem custo. Evitem itens ofensivos, íntimos ou que exponham alguém; cada participante embrulha um presente divertido.",materials:["Um presente engraçado por pessoa, dentro do limite combinado","Papel para embrulhar, opcional","Um espaço para apresentar os objetos"],steps:[["Combinem os limites","5 min","Definam valor, temas permitidos e temas que não entram na brincadeira. Se necessário, prefiram presentes simbólicos ou reutilizados."],["Troquem os presentes","5 min","Distribuam os pacotes ao acaso e cada um abre o presente recebido."],["Criem a propaganda","5 min por pessoa","A pessoa apresenta o objeto como se fosse indispensável para a vida de alguém, inventando usos absurdos e convincentes."],["Façam a defesa final","2 min por pessoa","O grupo pode fazer perguntas; quem apresenta responde mantendo a improvisação e o bom humor."],["Escolham categorias divertidas","5 min","Votem em categorias como argumento mais criativo ou uso mais improvável. Não há prêmio para quem constranger alguém."]],close:"Qual argumento absurdo quase fez você acreditar que precisava daquele presente?"},
-      {title:"Carta Anônima de Gratidão",total:"30 a 40 min",why:"A gratidão fica mais concreta quando aponta gestos vistos de perto. Uma carta anônima ajuda cada pessoa a ouvir como sua presença toca o grupo.",intention:"Escrevam sobre ações específicas e verdadeiras. Não usem a carta para indiretas, pedidos ou brincadeiras que exponham quem recebe.",prep:"Entreguem papel e canetas a todos. Cada pessoa escreverá uma mensagem sincera para alguém do grupo sem assinar.",materials:["Papéis e canetas da caixa, se disponíveis","Um recipiente para recolher as cartas"],steps:[["Escolham um gesto para agradecer","5 min","Cada pessoa pensa em algo concreto que alguém do grupo fez e que foi importante, mesmo que pareça pequeno."],["Escrevam sem assinar","8 min","Registrem o gesto e o efeito que teve em vocês. Evitem pistas pessoais que entreguem o autor antes da leitura."],["Misturem as cartas","2 min","Dobrem e coloquem todas as mensagens em um recipiente. Uma pessoa mistura e lê cada uma em voz alta."],["Tentem adivinhar","Depois de cada leitura","A pessoa que recebeu pode tentar adivinhar quem escreveu. O autor confirma quando quiser; ninguém é obrigado a revelar."],["Fechem agradecendo","5 min","Quem recebeu pode responder com um agradecimento. Deixem a carta com a pessoa homenageada."]],close:"Que gesto de amizade você passou a enxergar com mais clareza?"},
-      {title:"Noite dos Segredos",total:"40 a 60 min",why:"A confiança cresce em conversas onde é possível escolher o quanto contar. Esta noite cria um espaço para curiosidades, histórias e verdades leves circularem entre amigos.",intention:"Compartilhem apenas o que desejarem. Segredo não é obrigação: cada pessoa pode passar, responder de outro jeito ou pedir que algo não seja repetido fora do grupo.",prep:"Separem perguntas leves e profundas, sem temas invasivos. Combinem confidencialidade, direito de passar e uma forma de sinalizar que alguém prefere mudar de assunto.",materials:["Perguntas preparadas pelo grupo ou pela caixa","Papel e canetas para escrever perguntas, se necessário","Ambiente tranquilo"],steps:[["Façam o acordo de confiança","5 min","Combinem que ninguém será pressionado a responder e que histórias pessoais não serão compartilhadas fora dali sem autorização."],["Escolham uma pergunta por vez","Durante a rodada","Uma pessoa lê a pergunta para o grupo ou escolhe alguém para responder. Alternem quem conduz para a conversa não ficar concentrada."],["Respondam no próprio limite","2–4 min por pessoa","A pessoa pode responder, passar ou reformular. Escutem sem corrigir, investigar ou exigir detalhes."],["Agradeçam a partilha","Após cada resposta","Quem ouviu pode agradecer e, se couber, fazer uma pergunta respeitosa. Não transformem a conversa em conselho sem convite."],["Escolham uma pergunta para levar","5 min","Cada um escolhe uma pergunta que gostaria de continuar conversando em outro momento, sem precisar responder agora."]],close:"O que ajudou você a se sentir à vontade para falar — ou para passar?"},
-      {title:"Missão Voluntária entre Amigos",total:"45 min de planejamento + ação combinada",why:"Amizade também pode virar cuidado para além do grupo. Uma ação voluntária vivida em conjunto transforma intenção em presença concreta.",intention:"Escolham uma necessidade real e uma contribuição possível para todos. Ajudem com respeito à instituição e às pessoas atendidas, sem transformar ninguém em conteúdo.",prep:"Conversem sobre tempo, recursos, acessibilidade e causas que fazem sentido para o grupo. Confirmem diretamente com a organização o que é necessário antes de levar doações ou aparecer.",materials:["Causa ou organização escolhida","Tempo e transporte acordados","Materiais ou contribuição confirmados com a organização"],steps:[["Escolham uma causa","15 min","Cada pessoa diz que tema importa para ela. Procurem um ponto em comum sem pressionar quem não puder participar de determinada forma."],["Confirmem a necessidade","Antes da ação","Entrem em contato com a organização e perguntem o que realmente ajuda, quando ir e quais regras devem respeitar."],["Dividam tarefas","10 min","Definam responsável por contato, transporte, materiais e horário. Escolham uma contribuição proporcional às possibilidades do grupo."],["Façam a ação","Tempo combinado","Sigam as orientações da organização, respeitem privacidade e tratem todas as pessoas com dignidade."],["Conversem depois","10 min","Compartilhem como foi, o que aprenderam e se querem manter algum compromisso de forma sustentável."]],close:"Que parte dessa ação vocês gostariam de continuar praticando como amigos?"},
-      {title:"Maratona de Filmes Temáticos",total:"2 a 3 horas",why:"Um tema e as escolhas do grupo criam uma ocasião para rir, recordar e descobrir gostos uns dos outros sem exigir uma conversa formal.",intention:"Façam do filme uma experiência compartilhada: escolham juntos, dividam tarefas e deixem que cada pessoa aproveite sem obrigação de comentar tudo.",prep:"Escolham um tema divertido e uma ou duas obras compatíveis com o tempo. Usem os sacos de pipoca de papel que vieram na caixa.",materials:["Sacos de pipoca de papel da caixa","Milho e ingredientes que escolherem","Filme(s) e tela","Almofadas ou itens de conforto, opcionais"],steps:[["Escolham o tema","10 min","Votem em um tema que agrade ao grupo e escolham um filme ou uma sequência curta que caiba no tempo combinado."],["Preparem a sessão","15 min","Organizem o espaço e preparem pipoca nos sacos de papel da caixa. Deixem bebidas e lanches acessíveis."],["Façam a estreia","Tempo do filme","Apaguem ou reduzam as luzes, iniciem juntos e guardem conversas paralelas para não tirar ninguém da sessão."],["Conversem sobre o que ficou","10–15 min","Cada pessoa escolhe uma cena, personagem ou momento que mais gostou. Sem precisar chegar a uma opinião unânime."],["Fechem com uma recomendação","5 min","Cada pessoa sugere um filme para uma próxima noite e diz por que gostaria de assisti-lo com o grupo."]],close:"Que cena ou reação dos seus amigos tornou a noite mais divertida?"},
-      {title:"Roda de Reflexão Final",total:"20 a 30 min",why:"Encerrar a jornada dá espaço para perceber o que aconteceu entre vocês. Escutar o efeito de uma experiência pode transformar um encontro agradável em memória compartilhada.",intention:"Escutem sem se defender ou comparar respostas. Cada pessoa fala do próprio sentimento e pode passar se preferir guardar algo para si.",prep:"Sentem-se em círculo num lugar tranquilo. Combinem que todos terão tempo de fala e que ninguém precisa responder com a mesma profundidade.",materials:["Um lugar confortável em roda","Uma pergunta guia"],steps:[["Cheguem ao silêncio","2 min","Respirem e deixem celulares de lado. A pergunta de abertura é: o que esta experiência me fez lembrar ou sentir?"],["Façam uma rodada sem interrupção","10–15 min","Cada pessoa compartilha por alguns minutos. Quem escuta não interrompe nem tenta consertar o que foi dito."],["Acolham as diferenças","5 min","Notem o que apareceu em comum e o que foi diferente. Agradeçam as perspectivas sem debater qual sentimento é correto."],["Escolham uma lembrança","3 min","Cada um nomeia um momento da jornada que quer levar consigo."],["Fechem a roda","2 min","Agradeçam a presença do grupo e combinem, se desejarem, uma próxima ocasião para se encontrar."]],close:"O que esta experiência fez você lembrar ou sentir sobre a amizade de vocês?"},
-      {title:"Fotografia da Amizade",total:"30 a 45 min",why:"Criar um retrato juntos registra não só os rostos, mas o jeito particular como o grupo ocupa um momento. A fotografia vira memória feita em colaboração.",intention:"Procurem uma imagem que pareça com vocês, não uma pose perfeita. Peçam autorização antes de fotografar ou compartilhar a imagem de qualquer pessoa.",prep:"Escolham um local e decidam se querem foto espontânea, encenada ou com objetos que representem o grupo. Verifiquem se todos concordam com o destino da imagem.",materials:["Celular ou câmera","Objetos ou acessórios opcionais","Tripé ou apoio, se houver"],steps:[["Escolham a ideia","5 min","Cada pessoa sugere uma forma de representar a amizade: uma pose, um gesto ou uma cena que vocês reconheçam como própria."],["Preparem o cenário","10 min","Encontrem luz e fundo simples. Usem objetos que tenham significado, sem esconder alguém ou criar desconforto."],["Façam várias tentativas","10–15 min","Alternem quem fotografa e quem aparece. Experimentem uma foto espontânea e uma composição coletiva; deixem as pessoas fora de quadro se preferirem."],["Escolham em conjunto","5 min","Revisem as imagens e peçam a aprovação de todos antes de decidir qual guardar ou compartilhar."],["Guardem a memória","2 min","Escolham um lugar privado ou um álbum compartilhado autorizado pelo grupo."]],close:"O que nessa imagem mostra o jeito único de vocês serem amigos?"}
-    ];
-
-    const familiaExperiences = [
-      {title:"Dia da Nostalgia",total:"45 a 90 min",why:"Brincadeiras antigas abrem uma porta entre gerações. Relembrar como cada pessoa brincava permite que crianças e adultos conheçam um pedaço da infância uns dos outros.",intention:"Entrem na brincadeira sem buscar desempenho. Adaptem as atividades à idade, mobilidade e conforto de todos.",prep:"Escolham brincadeiras que possam ser feitas com segurança no espaço disponível, como amarelinha, esconde-esconde ou corrida de sacos. Contem também uma lembrança da infância.",materials:["Giz ou fita para desenhar a amarelinha","Sacos resistentes, se fizerem corrida de sacos","Espaço seguro e livre de obstáculos"],steps:[["Escolham as brincadeiras","10 min","Cada geração sugere uma brincadeira de infância. Façam uma votação simples e escolham duas ou três que todos possam adaptar."],["Preparem o espaço","5–10 min","Retirem obstáculos, marquem limites e decidam uma versão segura para crianças pequenas e pessoas com mobilidade diferente."],["Brinquem juntos","20–40 min","Façam rodadas curtas. Alternem quem explica e quem participa; o objetivo é experimentar, não eleger o melhor jogador."],["Contem as lembranças","10–15 min","Depois de cada brincadeira, alguém que a conhecia conta onde aprendeu ou de quem lembra."],["Escolham uma para repetir","5 min","A família decide qual brincadeira gostaria de manter como tradição."]],close:"Que lembrança de infância ganhou vida nova hoje?"},
-      {title:"Show de Talentos da Família",total:"45 a 75 min",why:"Um palco improvisado mostra habilidades e jeitos de cada pessoa que a rotina nem sempre revela. A família se encontra como plateia que apoia, não como banca de avaliação.",intention:"Cada participação vale por ter sido compartilhada. Permitam apresentações individuais, em dupla ou apenas como plateia; ninguém precisa se apresentar.",prep:"Montem um mini palco em casa, escolham uma ordem e um prêmio simbólico. Combinem que aplausos e comentários serão gentis.",materials:["Espaço para o mini palco","Música ou objetos necessários às apresentações","Prêmio simbólico, feito em casa"],steps:[["Preparem o palco","10 min","Escolham um canto e organizem cadeiras. Uma pessoa pode ser apresentadora e outra cuidar da música, se quiserem."],["Inscrevam as apresentações","5 min","Cada um escolhe música, dança, mímica, truque, história ou uma apresentação em grupo. A participação como plateia também conta."],["Façam o show","20–40 min","Deem a cada pessoa alguns minutos. A plateia escuta e aplaude; não comparem talentos nem corrijam a apresentação."],["Entreguem o prêmio simbólico","5 min","Criem uma categoria carinhosa para todos, como coragem de subir ao palco ou melhor apoio da plateia."],["Conversem sobre a noite","5 min","Cada um diz qual apresentação ou momento o fez sorrir."]],close:"Que talento de alguém da família você descobriu ou passou a valorizar?"},
-      {title:"Sessão Cinema em Família com Pipoca Temática",total:"Até 3 horas",why:"Uma sessão escolhida por todos cria um tempo comum entre idades e preferências diferentes. O tema da pipoca transforma a preparação em parte da memória.",intention:"Escolham um filme adequado ao grupo e façam da sessão um encontro confortável. Ninguém precisa gostar das mesmas cenas para aproveitar a companhia.",prep:"Escolham um ou dois filmes e um tema para a pipoca. A regra sugere sabores como caramelo, queijo ou ervas; confiram alergias e restrições alimentares.",materials:["Sacos de pipoca de papel da caixa, se houver","Milho e ingredientes para os sabores escolhidos","Filme(s) adequados às idades do grupo","Tela e local confortável"],steps:[["Escolham o filme","10 min","Cada pessoa sugere uma opção e a família escolhe por votação ou alternância. Confirmem a classificação indicativa."],["Definam o sabor da pipoca","10 min","Escolham um sabor temático e verifiquem alergias. Separem ingredientes e sacos de pipoca de papel da caixa."],["Preparem a estreia","15 min","Façam a pipoca juntos e deixem o ambiente confortável. Se houver mais de um filme, confirmem que a sessão cabe no limite de três horas."],["Assistam em família","Tempo do filme","Guardem os celulares e deixem comentários para os intervalos, para que todos acompanhem a história."],["Compartilhem o favorito","10 min","Cada pessoa conta a cena preferida ou o personagem que gostaria de encontrar de novo."]],close:"Qual parte da sessão vocês gostariam de repetir juntos?"},
-      {title:"Desafio da Receita da Vovó",total:"60 a 90 min",why:"Uma receita de família carrega gestos e histórias junto com os ingredientes. Prepará-la em conjunto aproxima quem ensina e quem está aprendendo.",intention:"Valorizem o processo e a história, mesmo que o resultado fique diferente. Deem às crianças tarefas seguras e respeitem restrições alimentares.",prep:"Escolham uma receita da família. Se a avó ou outra pessoa que conhece a receita puder, convide-a para ensinar; se não, usem uma receita lembrada em conjunto.",materials:["Ingredientes da receita","Utensílios de cozinha necessários","Receita escrita, se disponível","Aventais e itens de segurança apropriados"],steps:[["Escolham a receita e contem sua origem","10 min","A pessoa que conhece a receita conta quando costumavam prepará-la e qual detalhe não pode faltar."],["Separem ingredientes e tarefas","10 min","Confiram quantidades, alergias e utensílios. Distribuam tarefas seguras conforme a idade e habilidade de cada pessoa."],["Cozinhem lado a lado","30–50 min","Quem ensina demonstra os gestos e os outros experimentam. Anotem medidas aproximadas ou dicas que normalmente não estão escritas."],["Sentem-se para provar","15 min","Compartilhem o prato e contem o que ficou parecido ou diferente da memória."],["Guardem a receita","5 min","Escrevam a versão da família e quem ensinou para que outras gerações possam repetir."]],close:"Que gesto ou história você quer guardar junto com essa receita?"},
-      {title:"Painel de Raízes Familiares",total:"45 a 75 min",why:"A família é feita de muitas histórias. Um painel coletivo torna visíveis as pessoas, lugares e acontecimentos que formaram os vínculos de hoje.",intention:"Construam o painel com curiosidade e respeito. Ninguém precisa compartilhar informações pessoais que prefere manter privadas; reconheçam que cada pessoa lembra de um jeito.",prep:"Separem uma superfície grande e materiais de escrita. Reúnam nomes, fotos ou lembranças que queiram incluir e decidam juntos como representar as conexões.",materials:["Papel grande ou cartolina","Canetas e lápis","Fotos ou cópias opcionais","Bloco de notas da caixa, se desejarem escrever histórias antes"],steps:[["Comecem pelas pessoas presentes","10 min","Escrevam os nomes de todos no painel e escolham um ponto central para começar a desenhar as raízes."],["Acrescentem histórias e lugares","15–25 min","Cada pessoa sugere um familiar, lugar, tradição ou história que gostaria de incluir. Escrevam apenas o que todos se sentem à vontade para compartilhar."],["Conectem as raízes","10 min","Desenhem linhas entre pessoas, gerações, lugares ou tradições. Perguntem antes de corrigir uma lembrança diferente da sua."],["Escolham o que continua","10 min","Identifiquem tradições que querem manter e histórias que gostariam de perguntar a alguém mais velho."],["Deixem o painel visível","5 min","Escolham um lugar para guardar ou expor o painel e acrescentem novas histórias quando surgirem."]],close:"Que raiz da história da família você quer conhecer melhor?"},
-      {title:"Caça ao Tesouro pela Casa",total:"30 a 50 min",why:"Uma busca em equipe transforma a casa familiar em terreno de curiosidade e cooperação. O tesouro pode ser simples: uma lembrança, uma mensagem ou um tempo juntos.",intention:"Criem pistas possíveis para diferentes idades. A diversão está em ajudar uns aos outros, não em encontrar primeiro ou deixar alguém para trás.",prep:"Escolham um tesouro afetivo e escondam-no num local seguro. Escrevam pistas criativas e adequadas à idade de quem vai procurar.",materials:["Bloco de notas da caixa para escrever as pistas","Um objeto, bilhete ou lembrança como tesouro","Lápis ou canetas","Saquinho dourado da caixa para esconder o tesouro, se incluído"],steps:[["Escolham o tesouro","5 min","Pode ser uma foto, um bilhete carinhoso ou uma atividade para fazer juntos. Evitem comida ou objetos pequenos perto de crianças muito novas."],["Escrevam as pistas","10 min","No bloco de notas da caixa, criem dicas curtas que levem de um lugar seguro ao próximo. Usem palavras ou desenhos conforme a idade."],["Escondam e confiram o percurso","5 min","Uma ou duas pessoas escondem as pistas e o tesouro. Percorram o caminho para confirmar que ninguém precisa subir ou mexer em áreas perigosas."],["Procurem em equipe","10–20 min","Leiam uma pista de cada vez e deixem todos ajudar. Se o grupo travar, ofereçam uma dica sem transformar a busca numa competição."],["Celebrem a descoberta","5 min","Abram o tesouro juntos e conversem sobre o que cada um mais gostou durante a busca."]],close:"Qual pista fez vocês trabalharem melhor como equipe?"},
-      {title:"Jogo ZIVIA — Mistério Total",total:"20 a 30 min no modo Rápido; demais modos variam",why:"Resolver um mistério em família convida diferentes gerações a observar detalhes, levantar hipóteses e escutar ideias umas das outras.",intention:"Façam da dedução um trabalho conjunto. Ajudem crianças a participar e mantenham o conteúdo apropriado para as idades presentes.",prep:"O manual indica de 4 a 6 pessoas no total (incluindo quem conduz o app) e oferece modos Rápido, Estratégico, Festa e Blitz. No aplicativo escolham a edição infantil (KIDS), se a família incluir crianças, e um tema apropriado.",materials:["Aplicativo Mistério Total (ziviaexperiencias.com.br/misterio-total/)","Baralho Mistério Total da caixa","4 a 6 pessoas no total, incluindo quem conduz o app","Moedas, pistas e folhas para anotações, se a edição trouxer"],steps:[["Escolham quem conduz","3 min","Uma pessoa abre o aplicativo. Escolham o modo de jogo e confirmem que o tema e a edição são adequados a todos."],["Preparem o caso","5 min","No app, escolham um tema e leiam a história pública. Mantenham a solução escondida e distribuam as cartas conforme o manual e a quantidade de pessoas."],["Investiguem juntos","20–30 min ou modo escolhido","A cada rodada, cada detetive pode fazer uma pergunta de sim ou não. Juntem respostas, pistas e ideias de todas as idades."],["Peçam pistas quando necessário","Durante a partida","O grupo pode comprar pistas com as moedas compartilhadas. Consultem os custos exibidos no jogo e decidam juntos quando usar."],["Revelem e conversem","Ao concluir","Quando resolverem ou encerrarem a investigação, revelem a solução no app e contem qual hipótese mudou ao longo da partida."]],close:"Que ideia de outra geração ajudou vocês a enxergar uma pista?",sourceNote:"O manual consultado não define saldo inicial de moedas nem os efeitos das cartas de ação. Sigam as informações da edição física/app; não deduzam esses detalhes."},
-      {title:"Piquenique em Família",total:"60 a 120 min",why:"Mudar de cenário e dividir uma refeição simples abre espaço para conversar sem a estrutura habitual da casa. O ritual é feito do cuidado de preparar e estar junto.",intention:"Mantenham a preparação leve e inclusiva. Escolham comida adequada às necessidades do grupo e deixem cada pessoa participar como puder.",prep:"Escolham um local acessível e verifiquem o clima. Preparem lanches simples, uma toalha e almofadas; prefiram recipientes reutilizáveis e confiram as regras do espaço.",materials:["Toalha ou pano para sentar","Almofadas, se desejarem","Lanches e água","Louça simples e sacos para recolher resíduos"],steps:[["Escolham lugar e horário","10 min","Considerem sombra, acesso a banheiro, deslocamento e necessidades das crianças e pessoas mais velhas."],["Preparem a cesta juntos","15–25 min","Cada pessoa escolhe um lanche ou ajuda a organizar a água e os itens. Confiram alergias e mantenham alimentos em temperatura segura."],["Montem o piquenique","5 min","Estendam o pano, acomodem os lanches e deixem espaço para que todos alcancem o que precisam."],["Comam e conversem","30–60 min","Façam uma pergunta leve por rodada, contem algo bom da semana ou simplesmente aproveitem o tempo juntos."],["Recolham e encerrem","10 min","Confiram o local, recolham resíduos e escolham uma próxima ocasião para outro piquenique."]],close:"Que parte simples desse encontro você gostaria de transformar em tradição?"},
-      {title:"Dia Sem Tecnologia com Brincadeiras Offline",total:"Um dia ou período combinado",why:"Ao abrir espaço sem telas, a família pode perceber quais brincadeiras e conversas aparecem quando a atenção está disponível para quem está por perto.",intention:"Escolham uma duração possível e combinem exceções necessárias. A proposta é estar junto, não testar disciplina ou punir alguém pelo uso de tecnologia.",prep:"Escolham uma data e conversem sobre necessidades de trabalho, saúde e emergência. Separem jogos, livros, materiais de desenho ou brincadeiras offline.",materials:["Jogos de tabuleiro ou cartas","Livros, papel e lápis","Plano combinado para necessidades urgentes","Atividades offline escolhidas pela família"],steps:[["Combinem o período","Antes","Definam juntos se será um dia inteiro ou algumas horas. Esclareçam quais aparelhos e exceções essenciais ficam fora do combinado."],["Preparem alternativas","Antes","Separem atividades que agradem a diferentes idades: jogo, leitura em voz alta, desenho, receita ou passeio."],["Guardem as telas","No início","Coloquem aparelhos num local combinado e mantenham disponível apenas o meio necessário para emergências."],["Vivam o tempo offline","Período escolhido","Façam uma atividade e deixem intervalos livres. Observem o que a família escolhe fazer sem preencher cada minuto."],["Conversem ao final","10–15 min","Cada pessoa diz o que gostou, o que foi difícil e qual brincadeira gostaria de repetir."]],close:"O que apareceu entre vocês quando as telas ficaram de lado?"},
-      {title:"Caixa do Tempo Familiar",total:"30 a 45 min; abrir em 6 meses ou 1 ano",why:"Guardar sonhos e lembranças de agora cria uma ponte para a família do futuro. A caixa torna visíveis os desejos que podem mudar e os vínculos que querem cultivar.",intention:"Escrevam com liberdade, sem exigir promessas. Cada pessoa escolhe o que deseja compartilhar e pode desenhar ou ditar sua mensagem.",prep:"Separem uma caixa que possa ser fechada e guardada num local seco. Combinem uma data para abrir em seis meses ou um ano.",materials:["Uma caixa com tampa","Papel e canetas da caixa, se disponíveis","Envelope para mensagens individuais, opcional","Calendário para marcar a data de abertura"],steps:[["Escolham a data de abertura","3 min","Decidam juntos se vão abrir em seis meses ou um ano e anotem a data num calendário."],["Escrevam ou desenhem","15–20 min","Cada pessoa registra uma lembrança de hoje, um desejo ou algo que quer fazer junto com a família. Crianças podem desenhar ou pedir ajuda para escrever."],["Compartilhem o que quiserem","5–10 min","Leiam as mensagens em voz alta apenas se a pessoa autora desejar. Respeitem cartas que alguém prefere guardar fechadas."],["Guardem na caixa","5 min","Coloquem mensagens e uma foto ou pequeno objeto que represente o momento. Evitem itens perecíveis ou que possam danificar papéis."],["Fechem e combinem o cuidado","2 min","Guardem a caixa em lugar seco e seguro. Confirmem quem vai lembrar a família de abri-la na data combinada."]],close:"O que você espera que a família tenha vivido quando esta caixa for aberta?"}
-    ];
-
-    const editions = {
-      casais: {label:"Casais", descriptor:"A Dois", caption:"Uma jornada para viver juntos", experiences:casalExperiences},
-      amigos: {label:"Amigos", descriptor:"Entre amigos", caption:"Uma jornada de amizade", experiences:amigosExperiences},
-      familia: {label:"Família", descriptor:"Em família", caption:"Uma jornada entre gerações", experiences:familiaExperiences}
-    };
-    let selectedEdition = "casais";
-    let experiences = editions[selectedEdition].experiences;
-
-    const $ = (selector) => document.querySelector(selector);
-    const root = $("#experience");
-    const input = $("#experience-number");
-    const error = $("#error");
-    const numbers = $("#numbers");
-    const ticks = $("#journey-ticks");
-    let current = null;
-
-    for (let i = 1; i <= 10; i++) {
-      const angle = (i - 1) * Math.PI * 2 / 10 - Math.PI / 2;
-      const cx = 120 + Math.cos(angle) * 96;
-      const cy = 120 + Math.sin(angle) * 96;
-      const tick = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      tick.setAttribute("cx", cx.toFixed(1));
-      tick.setAttribute("cy", cy.toFixed(1));
-      tick.setAttribute("r", "3");
-      tick.setAttribute("class", "tick");
-      tick.dataset.number = String(i);
-      ticks.append(tick);
-
-      const button = document.createElement("button");
-      button.className = "num";
-      button.type = "button";
-      button.textContent = String(i).padStart(2, "0");
-      button.setAttribute("aria-label", `Abrir experiência ${i} da edição ${editions[selectedEdition].label}`);
-      button.addEventListener("click", () => openExperience(i));
-      numbers.append(button);
-    }
-
-    document.querySelectorAll(".edition-choice").forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedEdition = button.dataset.edition;
-        experiences = editions[selectedEdition].experiences;
-        document.querySelectorAll(".edition-choice").forEach((choice) => choice.setAttribute("aria-pressed", String(choice === button)));
-        numbers.querySelectorAll(".num").forEach((numberButton) => numberButton.setAttribute("aria-label", `Abrir experiência ${numberButton.textContent} da edição ${editions[selectedEdition].label}`));
-        error.textContent = "";
-        if (current !== null) returnToStart(false);
-        else {
-          $("#journey-caption").textContent = editions[selectedEdition].caption;
-          history.replaceState(null, "", `#edicao-${selectedEdition}`);
-        }
-      });
-    });
-
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
-      }[char]));
-    }
-
-    function openExperience(number) {
-      if (!Number.isInteger(number) || number < 1 || number > 10) {
-        error.textContent = "Escolham um número entre 1 e 10.";
-        return;
-      }
-      const item = experiences[number - 1];
-      const edition = editions[selectedEdition];
-      current = number;
-      input.value = number;
-      error.textContent = "";
-      $("#journey-center").textContent = String(number).padStart(2, "0");
-      $("#journey-sub").textContent = "DE 10 ETAPAS";
-      $("#journey-caption").textContent = `${edition.label} · ${item.title}`;
-      ticks.querySelectorAll(".tick").forEach((tick) => tick.classList.toggle("active", Number(tick.dataset.number) === number));
-      numbers.querySelectorAll(".num").forEach((button, index) => {
-        if (index + 1 === number) button.setAttribute("aria-current", "step");
-        else button.removeAttribute("aria-current");
-      });
-      root.innerHTML = `
-        <div class="detail-head">
-          <div><p class="eyebrow">Experiência ${String(number).padStart(2, "0")} · ${escapeHTML(edition.descriptor)}</p><h2>${escapeHTML(item.title)}</h2></div>
-          <span class="ordinal" aria-hidden="true">${String(number).padStart(2, "0")}</span>
-        </div>
-        <div class="detail-grid">
-          <div class="detail-copy">
-            <p class="eyebrow section-label">Por que ela existe</p>
-            <p class="why">${escapeHTML(item.why)}</p>
-            <p class="eyebrow section-label">A intenção de vocês</p>
-            <p class="intention">${escapeHTML(item.intention)}</p>
-            <p class="eyebrow section-label">Como viver · ${escapeHTML(item.total)}</p>
-            <ol class="step-list">${item.steps.map(([title, time, copy]) => `
-              <li><div><div class="step-top"><span class="step-title">${escapeHTML(title)}</span><span class="step-time">${escapeHTML(time)}</span></div><p class="step-copy">${escapeHTML(copy)}</p></div></li>
-            `).join("")}</ol>
-            ${item.modes ? `<p class="eyebrow section-label" style="margin-top:34px">Escolham o modo de vocês</p><div class="mode-list">${item.modes.map((mode) => `<article class="mode-card"><h4>${escapeHTML(mode.name)}</h4><p class="mode-time">${escapeHTML(mode.time)}</p><p>${escapeHTML(mode.detail)}</p></article>`).join("")}</div>` : ""}
-            <div class="closing"><p class="eyebrow">Para levar com vocês</p><p>${escapeHTML(item.close)}</p></div>
-            ${item.sourceNote ? `<p class="method-note">${escapeHTML(item.sourceNote)} Esta página é um guia de apoio; as instruções impressas da caixa têm prioridade.</p>` : `<p class="method-note">As durações são sugestões. Se uma conversa pedir mais tempo, fiquem nela. As instruções impressas da caixa têm prioridade.</p>`}
-            <div class="controls"><button type="button" id="previous" ${number === 1 ? "disabled" : ""}>← Anterior</button><button type="button" id="next" ${number === 10 ? "disabled" : ""}>Próxima →</button><button type="button" class="back" id="back">Voltar ao início</button></div>
-          </div>
-          <aside class="side">
-            <section><h3>Antes de começar</h3><p>${escapeHTML(item.prep)}</p></section>
-            <section><h3>O que separar</h3><ul class="materials">${item.materials.map((material) => `<li>${escapeHTML(material)}</li>`).join("")}</ul></section>
-            <p class="slow-note">Sem pressa. Façam uma etapa de cada vez e deixem espaço para o que surgir entre vocês.</p>
-          </aside>
-        </div>`;
-      root.classList.add("open");
-      $("#previous").addEventListener("click", () => openExperience(number - 1));
-      $("#next").addEventListener("click", () => openExperience(number + 1));
-      $("#back").addEventListener("click", returnToStart);
-      history.replaceState(null, "", `#${selectedEdition}-${number}`);
-      root.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function returnToStart(scroll = true) {
-      current = null;
-      root.classList.remove("open");
-      root.innerHTML = "";
-      input.value = "";
-      $("#journey-center").textContent = "10";
-      $("#journey-sub").textContent = "EXPERIÊNCIAS";
-      $("#journey-caption").textContent = editions[selectedEdition].caption;
-      ticks.querySelectorAll(".tick").forEach((tick) => tick.classList.remove("active"));
-      numbers.querySelectorAll(".num").forEach((button) => button.removeAttribute("aria-current"));
-      history.replaceState(null, "", `#edicao-${selectedEdition}`);
-      if (scroll) document.querySelector(".hero").scrollIntoView({ behavior: "smooth" });
-    }
-
-    $("#lookup").addEventListener("submit", (event) => {
-      event.preventDefault();
-      openExperience(Number(input.value));
-    });
-    const requested = location.hash.match(/^#(casais|amigos|familia)-(\d{1,2})$/);
-    if (requested) {
-      selectedEdition = requested[1];
-      experiences = editions[selectedEdition].experiences;
-      document.querySelectorAll(".edition-choice").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.edition === selectedEdition)));
-      numbers.querySelectorAll(".num").forEach((button) => button.setAttribute("aria-label", `Abrir experiência ${button.textContent} da edição ${editions[selectedEdition].label}`));
-      openExperience(Number(requested[2]));
-    }
-  </script>
+  <footer class="footer wrap"><span>ZIVIA · FEEL AGAIN</span><span>Uma pausa para estarem presentes.</span></footer>
+  <script src="../assets/experience-guide-data/casais.js"></script>
+  <script src="../assets/experience-guide.js"></script>
 </body>
 </html>

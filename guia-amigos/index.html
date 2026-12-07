@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F4EE">
+  <meta name="description" content="Um guia para viver cada experiência ZIVIA Entre amigos com intenção, presença e cuidado.">
+  <title>Guia das experiências | ZIVIA Entre amigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/experience-guide.css">
+</head>
+<body>
+  <header class="topline wrap">
+    <span class="brand">ZIVIA</span>
+    <span class="edition">Entre Amigos · Guia das experiências</span>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Dez experiências · Entre amigos</p>
+          <h1 id="main-title">O próximo passo é <em>se encontrar.</em></h1>
+          <p class="intro">Escolham o número que aparece no card da caixa. Cada experiência tem um motivo, uma intenção e um roteiro para ser vivido com presença — sem pressa, no ritmo de vocês.</p>
+          <form class="lookup" id="lookup">
+            <label class="sr-only" for="experience-number">Número da experiência, de 1 a 10</label>
+            <input id="experience-number" name="number" type="number" inputmode="numeric" min="1" max="10" placeholder="01" required>
+            <button type="submit">Abrir experiência</button>
+          </form>
+          <p class="error" id="error" role="status" aria-live="polite"></p>
+          <p class="hint">Digitem um número de 1 a 10.</p>
+        </div>
+        <aside class="journey" aria-label="Indicador das dez experiências desta edição">
+          <svg class="journey-ring" viewBox="0 0 240 240" role="img" aria-labelledby="journey-title journey-desc">
+            <title id="journey-title">Dez experiências · Entre amigos</title>
+            <desc id="journey-desc">O número escolhido aparece no centro do círculo.</desc>
+            <circle class="outer" cx="120" cy="120" r="105"></circle>
+            <circle class="inner" cx="120" cy="120" r="82"></circle>
+            <g id="journey-ticks"></g>
+            <text class="journey-center" id="journey-center" x="120" y="119">10</text>
+            <text class="journey-sub" id="journey-sub" x="120" y="140">EXPERIÊNCIAS</text>
+          </svg>
+          <p class="journey-caption" id="journey-caption">Uma jornada de amizade</p>
+        </aside>
+      </div>
+    </section>
+    <section class="number-row wrap" aria-label="Escolha numerada desta edição">
+      <p class="eyebrow">Ou escolham juntos</p>
+      <div class="numbers" id="numbers"></div>
+      <p class="number-help">Os nomes aparecem depois que vocês abrem cada experiência.</p>
+    </section>
+    <section class="experience wrap" id="experience" aria-live="polite" aria-atomic="true"></section>
+  </main>
+  <footer class="footer wrap"><span>ZIVIA · FEEL AGAIN</span><span>Uma pausa para estarem presentes.</span></footer>
+  <script src="../assets/experience-guide-data/amigos.js"></script>
+  <script src="../assets/experience-guide.js"></script>
+</body>
+</html>
